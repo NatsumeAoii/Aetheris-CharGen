@@ -62,6 +62,20 @@ function petMetrics(entry: GeneratedPoolEntry | null): CompanionMetric[] {
   ])
 }
 
+function dreadMetrics(entry: GeneratedPoolEntry | null): CompanionMetric[] {
+  const threatValue = metadataValue(entry, 'threatValue')
+  const bounty = metadataValue(entry, 'bounty')
+
+  return joinMetrics([
+    entry?.category ? { label: 'Kind', value: entry.category } : null,
+    entry?.tier ? { label: 'Tier', value: formatTier(entry.tier) ?? '' } : null,
+    entry?.rarity ? { label: 'Rarity', value: entry.rarity } : null,
+    metadataValue(entry, 'habitat') ? { label: 'Haunts', value: metadataValue(entry, 'habitat') ?? '' } : null,
+    threatValue ? { label: 'Threat', value: `menace +${threatValue}` } : null,
+    bounty ? { label: 'Bounty', value: `${bounty}g` } : null,
+  ])
+}
+
 function EmptyState({ children }: { children: React.ReactNode }) {
   return <p className="py-6 text-center text-sm italic text-text-muted">{children}</p>
 }
@@ -133,7 +147,10 @@ function CompanionCard({
           <span aria-hidden="true" className="font-serif text-sm font-bold tracking-[0.16em]">{iconLabel}</span>
         </div>
         <div className="min-w-0 flex-1">
-          <h4 className="font-serif text-base font-bold text-parchment-100">{entry.name}</h4>
+          <h4 className="font-serif text-base font-bold text-parchment-100">{metadataString(entry, 'givenName') ?? entry.name}</h4>
+          {metadataString(entry, 'givenName') ? (
+            <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-gold-500/62">{entry.name}</p>
+          ) : null}
           {entry.description ? <p className="mt-1 text-[12px] leading-5 text-parchment-200/68">{entry.description}</p> : null}
         </div>
       </div>
@@ -300,6 +317,20 @@ export const InventoryStablePanel: React.FC<InventoryStablePanelProps> = ({
             iconLabel="P"
             metrics={petMetrics(bestiary.pet)}
           />
+        </CategoryDisclosure>
+
+        <CategoryDisclosure title="Sworn Dread" detail={bestiary.dreadBeast ? '1 dreaded' : 'none dreaded'} defaultOpen={Boolean(bestiary.dreadBeast)}>
+          <CompanionCard
+            entry={bestiary.dreadBeast ?? null}
+            empty="No dread beast haunts this character's reputation."
+            iconLabel="!"
+            metrics={dreadMetrics(bestiary.dreadBeast ?? null)}
+          />
+          {(bestiary.dreadBeasts ?? []).length > 1 ? (
+            <p className="mt-2 text-[12px] leading-5 text-parchment-200/62">
+              Also dreaded: {(bestiary.dreadBeasts ?? []).slice(1).map((dread) => dread.name).join(' · ')}
+            </p>
+          ) : null}
         </CategoryDisclosure>
       </div>
     </div>

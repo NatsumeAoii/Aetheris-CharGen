@@ -93,6 +93,150 @@ export const THROWABLES: QuickSlotDef[] = [
             { name: 'Caltrop Grenade', desc: 'Explodes, scattering dozens of poisoned iron spikes.' }
         ]
     },
+    {
+        id: 'javelin',
+        name: 'Javelin',
+        slot: 'THROWABLE',
+        icon: 'GiSpear',
+        weight: 1.5,
+        variants: [
+            { name: 'Hunting Javelin', desc: 'A balanced hunting spear that sticks where it lands and stays for the portrait.' },
+            { name: 'Boar-Sticker', desc: 'Short and stout with a crossguard, for the close end of a boar hunt.' },
+            { name: 'Pilum Pair', desc: 'Heavy iron shanks made to bend in shields so they cannot be thrown back.' },
+            { name: 'Festival Javelin', desc: 'Blunt-tipped for the spring games; the crowds boo professionally.' },
+            { name: 'River Reed Spear', desc: 'A light reed shaft with an iron head, quick off the shoulder.' },
+            { name: 'Messenger\'s Dart', desc: 'Slim and swift, carried by riders who throw messages and javelins alike.' },
+            { name: 'Oakshaft Hunter', desc: 'An oak-shafted hunter\'s javelin with a leaf-shaped head.' },
+            { name: 'Barbed Runner', desc: 'Backward barbs make withdrawal a negotiation.' },
+            { name: 'Shepherd\'s Dart', desc: 'For driving off wolves and starting arguments at a distance.' },
+            { name: 'Tournament Light', desc: 'A light contest javelin balanced for beginners and show-offs.' },
+            { name: 'Warband Thrower', desc: 'Issued in bundles of five to skirmishers who open every battle.' },
+            { name: 'Hunting Lodge Gift', desc: 'Engraved with a lodge crest; too pretty, everyone agrees, to throw. It gets thrown.' },
+            { name: 'Iron Leaf', desc: 'A broad leaf-shaped head on a springy shaft.' },
+            { name: 'Night Watch Dart', desc: 'A quiet dart for watchmen who prefer not to announce themselves.' },
+            { name: 'Last Javelin', desc: 'The final throw from a bundle found by a champion in the last minute of the last match.' }
+        ]
+    },
+    {
+        id: 'alchemical_flask',
+        name: 'Alchemical Flask',
+        slot: 'THROWABLE',
+        icon: 'GiRoundBottomFlask',
+        weight: 0.8,
+        variants: [
+            { name: 'Acid Flask', desc: 'Hisses on stone and would very much like to meet a lock.' },
+            { name: 'Holy Water Vial', desc: 'Temple-blessed spring water in a corked vial; undead dislike the introduction.' },
+            { name: 'Smoke Vial', desc: 'A gentle puff of grey that buys a quiet exit.' },
+            { name: 'Fire Flask', desc: 'Sticky lamp oil with a temper; keep away from eyebrows.' },
+            { name: 'Stinkpot', desc: 'The smell of a very offended skunk, weaponised by a clever apothecary.' },
+            { name: 'Frost Vial', desc: 'Coats the ground in treacherous black ice within a heartbeat.' },
+            { name: 'Grapeshot Flask', desc: 'Packed with pebbles and spite; the apothecary disclaims all results.' },
+            { name: 'Sleeping Draught Flask', desc: 'A soporific vapour that makes guards dream of early retirement.' },
+            { name: 'Glue Flask', desc: 'Tar-thick glue that sticks boots, doors, and pursuers to the cobbles.' },
+            { name: 'Itching Powder Flask', desc: 'A prankster\'s flask of itching-grey powder. Use sparingly, aim kindly.' },
+            { name: 'Lampblack Flask', desc: 'Burst of soot that blacks out lanterns and reputations alike.' },
+            { name: 'Sour Milk Flask', desc: 'Weaponised curdle that clears a room faster than any bell.' },
+            { name: 'Thorn-Spray Flask', desc: 'A hiss of barbed seeds that prickles exposed skin and tempers.' },
+            { name: 'Discolouring Dye Flask', desc: 'Purple dye with ambitions; the laundry bill is part of the strategy.' },
+            { name: 'Last Alchemist\'s Argument', desc: 'Labelled simply: "Do not throw indoors." The label is optimistic.' }
+        ]
+    },
+    {
+        id: 'weighted_net',
+        name: 'Weighted Net',
+        slot: 'THROWABLE',
+        icon: 'GiRopeCoil',
+        weight: 2,
+        variants: [
+            { name: 'Fisher\'s Cast Net', desc: 'A fine fishing net with lead weights; fish and fleeing taxmen alike have been caught in one.' },
+            { name: 'Gladiator\'s Rete', desc: 'The arena net, spun wide to tangle swords, shields, and dignity.' },
+            { name: 'Bird-Catcher\'s Net', desc: 'A soft, wide net for catching birds without harming the feathers.' },
+            { name: 'Escape Artist\'s Net', desc: 'Loosely knotted for stage tricks, tightly knotted in an emergency.' },
+            { name: 'Harbour Seine', desc: 'A harbour net with cork floats, thrown from boats at fleeing smugglers.' },
+            { name: 'Thief-Catcher\'s Net', desc: 'Weighted corners and a long line, standard issue for market watchmen.' },
+            { name: 'Goatherd\'s Snare Net', desc: 'Unofficially recognised as the best wolf deterrent in the valley.' },
+            { name: 'Circus Net', desc: 'The tumblers\' safety net, repurposed with theatrical flair.' },
+            { name: 'Whipcord Entangler', desc: 'A light whipcord net for tangling legs at a run.' },
+            { name: 'Escaped Prisoner Catcher', desc: 'A net with a bell at each corner so the watch hears the catch.' },
+            { name: 'Falconer\'s Bating Net', desc: 'Thrown over a startled hawk to keep both bird and temper intact.' },
+            { name: 'Monastery Fish Net', desc: 'A well-kept net that has fed three abbeys and caught two thieves.' },
+            { name: 'Cavalry Stopper', desc: 'A heavy net dragged behind riders to foul pursuers\' wheels and hooves.' },
+            { name: 'Market Day Net', desc: 'For catching geese, loose chickens, and the occasional escaping melon thief.' },
+            { name: 'Last Cast Net', desc: 'A champion fisherman\'s net, mended a hundred times and still perfect.' }
+        ]
+    },
+    {
+        id: 'caltrops',
+        name: 'Caltrops',
+        slot: 'THROWABLE',
+        icon: 'GiCaltrops',
+        weight: 1,
+        variants: [
+            { name: 'Iron Caltrops', desc: 'Four-pointed iron stars that always land spike-up, to barefoot dismay.' },
+            { name: 'Pocket Caltrops', desc: 'A pocketful of small, mean jacks for hasty retreats.' },
+            { name: 'Bronze Caltrops', desc: 'Bronze stars from a temple roof programme, recycled with enthusiasm.' },
+            { name: 'Thorn Caltrops', desc: 'Blackthorn spikes hardened in a kiln — the hedgerow\'s own invention.' },
+            { name: 'Ball-Bearing Sharpies', desc: 'Smooth little rollers that end in a point, for dramatic exits.' },
+            { name: 'Roadblock Bag', desc: 'A whole sack for scattering across a bridge at midnight.' },
+            { name: 'Gutter Mix', desc: 'Caltrops mixed with bent nails and broken glass; the guard sweeps twice.' },
+            { name: 'Guardhouse Stock', desc: 'Standard issue for watch houses expecting enthusiastic visitors.' },
+            { name: 'Shepherd\'s Wolf Stops', desc: 'Scattered around the fold at dusk to slow midnight raiders.' },
+            { name: 'Theatrical Caltrops', desc: 'Blunt stage caltrops that safely end a villain\'s chase scene.' },
+            { name: 'Smith\'s Seconds', desc: 'Slightly misshapen caltrops sold cheap — still point up, still rude.' },
+            { name: 'Caravan Scatter', desc: 'A caravan guard\'s bag, shaken out behind every ambush.' },
+            { name: 'Fortune Teller\'s Mix', desc: 'Caltrops with a fortune knotted to the bag: "Watch your step, dear."' },
+            { name: 'Last Pocketful', desc: 'The final handful from a deserter who walked out backwards the whole way.' },
+            { name: 'Grandmother\'s Sowing', desc: 'Scattered with the same gesture as seeds, which is exactly the point.' }
+        ]
+    },
+    {
+        id: 'bola',
+        name: 'Bola',
+        slot: 'THROWABLE',
+        icon: 'GiBlackHoleBolas',
+        weight: 1.5,
+        variants: [
+            { name: 'Herdsman\'s Bola', desc: 'Three stone weights on cords, made to bring down rheas and runners.' },
+            { name: 'River Bola', desc: 'A fisherman\'s bola for tangling in shallow water and seizing escaping ducks.' },
+            { name: 'Tree-Climber\'s Loop', desc: 'A bola adapted for throwing over branches and pulling oneself up.' },
+            { name: 'Showman\'s Bola', desc: 'A stage bola with bells — the audience hears the catch before they see it.' },
+            { name: 'Watchman\'s Leg-Tie', desc: 'A short bola for trips, stumbles, and very quick arrests.' },
+            { name: 'Camel-Halter Bola', desc: 'Thrown to startle and recover runaway camels by the neck strap.' },
+            { name: 'Shepherd\'s Trio', desc: 'A simple trio of pebbles that officially counts as a shepherd\'s crook alternative.' },
+            { name: 'Acrobat\'s Bola', desc: 'Thrown while tumbling, caught while falling — mostly.' },
+            { name: 'Fowler\'s Bola', desc: 'Light cords for tangling geese in flight without harming the feathers.' },
+            { name: 'Hunter\'s Trio', desc: 'A hunter\'s trio of clay weights, swift and silent in the pines.' },
+            { name: 'Messenger\'s Drop', desc: 'A bola weighted delivery pouch for throwing letters over walls.' },
+            { name: 'Guardhouse Bola', desc: 'Standard watch issue for stopping runners at the gate.' },
+            { name: 'Drover\'s Leg-Wrap', desc: 'For bringing down a bolting steer by the hind legs, carefully.' },
+            { name: 'Festival Bola', desc: 'Ribboned weights for the harvest games, distance judged by applause.' },
+            { name: 'True Name Bola', desc: 'Knotted with the names of champion throwers; nobody agrees whose names.' }
+        ]
+    },
+    {
+        id: 'throwing_hammer',
+        name: 'Throwing Hammer',
+        slot: 'THROWABLE',
+        icon: 'GiWarhammer',
+        weight: 2.5,
+        variants: [
+            { name: 'Smith\'s Light Hammer', desc: 'A light forging hammer spun end-over-end by a bored apprentice.' },
+            { name: 'Mason\'s Thrower', desc: 'Balanced for the quarry games and otherwise for rolling scaffolds.' },
+            { name: 'Clogger\'s Clog-Hammer', desc: 'Made to throw at stubborn cobbles, of which it has opinions.' },
+            { name: 'Dwarven Throwing Maul', desc: 'A compact rune-etched thrower that returns to enthusiasm every time.' },
+            { name: 'Prospector\'s Prospect Hammer', desc: 'Doubles as a geological hammer; the prospecting is not the point.' },
+            { name: 'Festival Hammer', desc: 'Blunt-headed for the hammer-throwing contest; the crowd favourite.' },
+            { name: 'Shipwright\'s Mallet', desc: 'A caulking mallet with a long handle and a longer reach.' },
+            { name: 'Bell-Founder\'s Thrower', desc: 'Cast in the foundry that made the town bell; it rings on impact.' },
+            { name: 'Quarry Champion', desc: 'A champion\'s thrower, notched for every record it has politely broken.' },
+            { name: 'Roadmender\'s Hammer', desc: 'Repairs roads by day and startles highwaymen by night.' },
+            { name: 'Cartwright\'s Wheel-Key Hammer', desc: 'Thrown at bolts, wedges, and the occasional unattended wheel.' },
+            { name: 'Miner\'s Spare Hammer', desc: 'The spare hammer every miner carries for exactly this purpose.' },
+            { name: 'Toll-Head Hammer', desc: 'Thrown at the toll bell by carriers who refuse to stop.' },
+            { name: 'Warband Hammer', desc: 'A short war hammer built to be thrown first and argued about after.' },
+            { name: 'Last Throw Hammer', desc: 'The final hammer from a strongman\'s set, retired with honours.' }
+        ]
+    }
 ];
 
 /** Light-source quick-slot items. */

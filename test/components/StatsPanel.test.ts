@@ -2,10 +2,10 @@ import React from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { StatsPanel } from '../../src/components/StatsPanel'
+import { StatsPanel } from '../../src/components/panels/StatsPanel'
 import { makeTestCharacter } from '../makeTestCharacter'
 
-vi.mock('../../src/components/StatsRadar', () => ({
+vi.mock('../../src/components/panels/StatsRadar', () => ({
   StatsRadar: () => null,
 }))
 

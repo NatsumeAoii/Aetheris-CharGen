@@ -70,7 +70,7 @@ export const StatEngine = {
         return Math.max(0, Math.floor(total));
     },
 
-    calculateDps(combatStats: Stats): Dps {
+    calculateDps(combatStats: Stats, _level: number = 1): Dps {
         const { attackPower = 0, magicPower = 0, attackSpeed = 0, critChance = 0, critDamageBonus = 0 } = combatStats;
         const { dps: dpsFormula } = GENERATION_CONSTANTS.STATS.DERIVATION_FORMULAS;
 
@@ -103,8 +103,24 @@ export const StatEngine = {
         const allDerivedStats: Stats = {};
         const derivedStatKeys = Object.keys(STATS.DERIVATION_FORMULAS).filter(key => key !== 'dps');
 
-        for (const key of derivedStatKeys) {
-            allDerivedStats[key] = this.calculateDerivedStat(key, baseStats, level, calculationContext);
+        const unresolvedKeys = new Set(derivedStatKeys);
+        while (unresolvedKeys.size > 0) {
+            const nextKey = [...unresolvedKeys].find((key) => {
+                const dependencies = STATS.DERIVATION_FORMULAS[key]?.dependencies ?? {};
+                return Object.keys(dependencies).every((dependency) =>
+                    !(dependency in STATS.DERIVATION_FORMULAS) || dependency in allDerivedStats,
+                );
+            });
+
+            if (!nextKey) {
+                for (const key of unresolvedKeys) {
+                    allDerivedStats[key] = this.calculateDerivedStat(key, { ...baseStats, ...allDerivedStats }, level, calculationContext);
+                }
+                break;
+            }
+
+            allDerivedStats[nextKey] = this.calculateDerivedStat(nextKey, { ...baseStats, ...allDerivedStats }, level, calculationContext);
+            unresolvedKeys.delete(nextKey);
         }
 
         for (const [statKey, config] of Object.entries(STATS.STAT_SOFT_CAPS)) {
@@ -118,7 +134,7 @@ export const StatEngine = {
         }
 
         const fullStatsForDps = { ...baseStats, ...allDerivedStats };
-        const dps = this.calculateDps(fullStatsForDps);
+        const dps = this.calculateDps(fullStatsForDps, level);
 
         const categorizedStats: CategorizedCharactersStats = {
             base: {},

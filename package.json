@@ -2,15 +2,20 @@
   "name": "fantasy-character-generator",
   "private": true,
   "version": "5.4.1",
+  "description": "Aetheris Character Forge — a deterministic fantasy RPG character generator built with React, Vite, and TypeScript.",
   "type": "module",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

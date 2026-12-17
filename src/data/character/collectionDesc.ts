@@ -56,7 +56,7 @@ export const SKILL_DESC_TEMPLATES = {
         "Strikes with the force of a battering ram.",
         "Feared by common bandits and wild beasts.",
         "The mark of a true soldier of fortune.",
-        "Humms with a visible aura when prepared.",
+        "Hums with a visible aura when prepared.",
         "Cuts through the air with an audible, menacing hum.",
         "Capable of staggering even heavily armored combatants.",
         "A testament to rigorous training, executed with practiced ease.",
@@ -100,7 +100,7 @@ export const SKILL_DESC_TEMPLATES = {
         "The ambient temperature drops sharply enough to frost metal within fifty paces.",
         "Trained war mages halt their own spells to observe this technique with quiet reverence.",
         "The aetheric displacement is so violent it triggers ward-alarms in adjacent districts.",
-        "A single use scarifices enough mana to power a small settlement for a week."
+        "A single use sacrifices enough mana to power a small settlement for a week."
     ],
     "S": [
         "A grandmaster's legacy, written in blood.",
@@ -193,7 +193,7 @@ export const SKILL_DESC_TEMPLATES = {
         "One use changes the weather for a century.",
         "Whispered about in fear by demon lords.",
         "Transcends the need for mana; it uses pure will.",
-        "An primordial enactment that predates mortal history.",
+        "A primordial enactment that predates mortal history.",
         "Channels the world-soul to unleash an inescapable, supreme verdict.",
         "The atmosphere ignites as the ultimate law of the universe is invoked.",
         "A whisper from the void that silences entire pantheons.",
@@ -346,7 +346,7 @@ export const TITLE_DESC_TEMPLATES = {
         "Nobles contend for the services of this rank for private security.",
         "A name that clears a path on crowded city streets.",
         "Rumored to have connections with both the aristocracy and the underground.",
-        "The City Lord has been known to personally requested this individual.",
+        "The City Lord has been known to personally request this individual.",
         "A title synonymous with 'expensive but worth it' in the capital.",
         "Feared by the city's organized crime syndicates.",
         "The primary mediator favored by the city's largest, most temperamental guilds.",
@@ -364,7 +364,7 @@ export const TITLE_DESC_TEMPLATES = {
         "Decreed by the Duke to be a protector of the province's interests.",
         "A prestige accorded to those who can secure the borders of an entire region.",
         "Recognized by the Provincial Governor as a warrior of exceptional caliber.",
-        "His name is recorded in the Regional Archives as a hero of the people.",
+        "Their name is recorded in the Regional Archives as a hero of the people.",
         "Even the provincial rangers nod in deference when this title is spoken.",
         "Scholars argue whether this title is a blessing to the region or a burden.",
         "It is written that only one in a thousand in the province achieves this.",
@@ -389,7 +389,7 @@ export const TITLE_DESC_TEMPLATES = {
     ],
     "S": [ // Scope: Country / Kingdom
         "A legend documented in the histories of the Kingdom.",
-        "The Royal Observatories mark his passing as a significant national event.",
+        "The Royal Observatories mark their passing as a significant national event.",
         "Acknowledged by the King himself as a worthy subject of the Crown.",
         "Nobles from across the country rise when one of this stature enters the hall.",
         "Specifically exempted from national laws by royal decree.",

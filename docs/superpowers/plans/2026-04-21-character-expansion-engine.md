@@ -141,8 +141,8 @@ Expected: pass.
 - Create: `src/logic/MagicEngine.ts`
 - Create: `src/logic/MechanicsEngine.ts`
 - Create: `src/logic/BestiaryEngine.ts`
-- Create: `src/logic/CharacterExpansionEngine.ts`
-- Test: `src/logic/CharacterExpansionEngine.test.ts`
+- Create: `src/logic/expansion/CharacterExpansionEngine.ts`
+- Test: `src/logic/expansion/CharacterExpansionEngine.test.ts`
 
 - [ ] **Step 1: Write failing integration test**
 
@@ -172,7 +172,7 @@ describe('CharacterExpansionEngine', () => {
 
 - [ ] **Step 2: Run integration test to verify RED**
 
-Run: `npm test -- --run src/logic/CharacterExpansionEngine.test.ts`
+Run: `npm test -- --run src/logic/expansion/CharacterExpansionEngine.test.ts`
 
 Expected: fails because expansion fields and engines do not exist.
 
@@ -186,7 +186,7 @@ Each engine imports its relevant `src/data` pools, applies config-driven eligibi
 
 - [ ] **Step 5: Run integration test to verify GREEN**
 
-Run: `npm test -- --run src/logic/CharacterExpansionEngine.test.ts`
+Run: `npm test -- --run src/logic/expansion/CharacterExpansionEngine.test.ts`
 
 Expected: pass.
 

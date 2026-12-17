@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { setSeed } from '../../src/lib'
+import { generateCharacter, setSeed } from '../../src/lib'
 import { CharacterGenerator } from '../../src/logic/CharacterGenerator'
-import { getInventoryCapacity } from '../../src/logic/InventoryMoveEngine'
+import { getInventoryCapacity } from '../../src/logic/inventory/InventoryMoveEngine'
 
 describe('CharacterGenerator', () => {
+  it('preserves the character ID across equivalent seeded generations', () => {
+    const first = generateCharacter({ seed: 'deterministic-character-id', name: 'Astra' })
+    const second = generateCharacter({ seed: 'deterministic-character-id', name: 'Astra' })
+
+    expect(first.id).toEqual(second.id)
+  })
+
   it('adds generated magic spells to the character skill list', () => {
     setSeed('magic-skills-integration')
 

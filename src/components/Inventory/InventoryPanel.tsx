@@ -1,6 +1,7 @@
 import React, { lazy, Suspense } from 'react';
 import type { GeneratedBestiary, GeneratedPoolEntry, Inventory } from '../../types';
-import type { InventoryMoveRequest } from '../../logic/InventoryMoveEngine';
+import type { InventoryMoveRequest } from '../../logic/inventory/InventoryMoveEngine';
+import type { InventoryCraftResult } from '../../logic/inventory/inventoryCrafting';
 import type { BestiaryProfile } from '../../logic/bestiaryCatalog';
 import { usePersistedTab } from '../../hooks/usePersistedTab';
 import { SecondaryTabs, type SecondaryTabItem } from '../ui/SecondaryTabs';
@@ -14,6 +15,7 @@ interface InventoryPanelProps {
     characterProfile?: BestiaryProfile;
     onBestiaryChange?: (updates: Partial<GeneratedBestiary>) => void;
     onMoveItem?: (request: InventoryMoveRequest) => void;
+    onCraftRecipe?: (recipeId: string) => InventoryCraftResult | { status: 'rejected'; reason: 'missing-character' };
 }
 
 const INVENTORY_SUBTABS: readonly SecondaryTabItem<InventorySubtab>[] = [
@@ -31,10 +33,12 @@ const EMPTY_BESTIARY: GeneratedBestiary = {
     mountBags: [],
     pets: [],
     summons: [],
+    dreadBeasts: [],
     mount: null,
     mountBag: null,
     pet: null,
     summon: null,
+    dreadBeast: null,
     favoriteMount: null,
     favoritePet: null,
 };
@@ -65,6 +69,7 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({
     characterProfile = DEFAULT_PROFILE,
     onBestiaryChange,
     onMoveItem,
+    onCraftRecipe,
 }) => {
     const [activeTab, setActiveTab] = usePersistedTab<InventorySubtab>('cathedral.inventory.activeTab', 'vault', INVENTORY_SUBTABS);
 
@@ -89,7 +94,7 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({
                         <InventoryVaultPanel inventory={inventory} onMoveItem={onMoveItem} />
                     ) : null}
                     {activeTab === 'crafting' ? (
-                        <InventoryCraftingPanel inventory={inventory} recipes={recipes} />
+                        <InventoryCraftingPanel inventory={inventory} recipes={recipes} onCraftRecipe={onCraftRecipe} />
                     ) : null}
                     {activeTab === 'stable' ? (
                         <InventoryStablePanel

@@ -1,18 +1,28 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite'
+import { readFileSync } from 'node:fs'
+
+const pkg = JSON.parse(readFileSync('./package.json', 'utf-8')) as { version: string }
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     TanStackRouterVite({
-      autoCodeSplitting: true,
+      // The router plugin emits an invalid import when an absolute workspace
+      // path contains an apostrophe. Vite retains its normal chunk splitting.
+      autoCodeSplitting: false,
       generatedRouteTree: './src/routeTree.gen.ts',
       routeFileIgnorePattern: '(buildCharacterDestination|\\.test)',
       disableLogging: false,
     }),
     react(),
   ],
+  define: {
+    // Injected at build time so AppMenu.tsx can read the version without
+    // hardcoding it. Access via: import.meta.env.VITE_APP_VERSION
+    'import.meta.env.VITE_APP_VERSION': JSON.stringify(pkg.version),
+  },
   base: './',
   build: {
     rollupOptions: {
@@ -53,9 +63,8 @@ export default defineConfig({
     },
   },
   server: {
-    allowedHosts: [
-      'nice-bats-change.loca.lt',
-      '33ece10029a817.lhr.life'
-    ]
+    // Add your local tunnel hostname here during development (e.g. localtunnel, ngrok).
+    // Do not commit personal tunnel hostnames — they are developer-specific.
+    allowedHosts: []
   }
 })

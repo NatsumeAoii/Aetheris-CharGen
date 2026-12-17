@@ -1,7 +1,7 @@
 import { WORLD_CONFIG } from '../config'
 import { CUSTOMS, DEITIES, HISTORICAL_TIMEFRAMES, LANDMARKS, LANGUAGES } from '../data/world'
 import type { CharacterCore, GeneratedPoolEntry, GeneratedWorldContext } from '../types'
-import { entry, listIncludes, matchesAssociation, pickVariant, resolveChance, resolveCount, slugify } from './ExpansionUtils'
+import { entry, listIncludes, matchesAssociation, pickVariant, resolveChance, resolveCount, slugify } from './expansion/ExpansionUtils'
 import { PoolEngine } from './PoolEngine'
 
 function languageWeight(language: (typeof LANGUAGES)[number], character: CharacterCore): number {

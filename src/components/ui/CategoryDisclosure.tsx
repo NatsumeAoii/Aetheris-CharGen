@@ -12,10 +12,10 @@ export function CategoryDisclosure({ children, defaultOpen = false, detail, titl
     <details open={defaultOpen} className="rounded-md border border-gold-900/18 bg-black/10">
       <summary
         title={`Toggle ${title}`}
-        className="cursor-pointer px-3 py-2.5 font-serif text-xs font-bold uppercase tracking-[0.16em] text-gold-500/82 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+        className="flex min-h-11 cursor-pointer items-center gap-2 px-3 py-2.5 font-serif text-xs font-bold uppercase tracking-[0.16em] text-gold-500/82 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
       >
         <span>{title}</span>
-        {detail ? <span className="float-right ml-3 font-sans text-[11px] font-normal normal-case tracking-normal text-text-muted">{detail}</span> : null}
+        {detail ? <span className="ml-auto font-sans text-[11px] font-normal normal-case tracking-normal text-text-muted">{detail}</span> : null}
       </summary>
       <div className="border-t border-gold-900/12 p-3">{children}</div>
     </details>

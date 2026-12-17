@@ -27,6 +27,13 @@ function buildContext(character: Character): Story.BackstoryContext {
         baseEntries[0] ?? ['strength', 0]
     )[0];
 
+    const gender = character.gender;
+    const pronouns = gender === 'Male'
+        ? { subject: 'he' as const, object: 'him' as const, possessive: 'his' as const, possessivePronoun: 'his' as const, reflexive: 'himself' as const }
+        : gender === 'Female'
+            ? { subject: 'she' as const, object: 'her' as const, possessive: 'her' as const, possessivePronoun: 'hers' as const, reflexive: 'herself' as const }
+            : { subject: 'they' as const, object: 'them' as const, possessive: 'their' as const, possessivePronoun: 'theirs' as const, reflexive: 'themself' as const };
+
     return {
         name: character.name,
         race: character.race,
@@ -40,6 +47,8 @@ function buildContext(character: Character): Story.BackstoryContext {
         titles: character.titles.map(t => t.name),
         specialPowers: getSpecialPowerDisplayNames(character.specialPowers),
         highestStat: highestStat.replace(/([A-Z])/g, ' $1').trim(),
+        gender,
+        pronouns,
     };
 }
 

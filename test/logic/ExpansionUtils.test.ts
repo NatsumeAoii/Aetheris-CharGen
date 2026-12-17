@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resolveCountRoll } from '../../src/logic/ExpansionUtils'
+import { resolveCountRoll } from '../../src/logic/expansion/ExpansionUtils'
 
 describe('ExpansionUtils', () => {
   it('resolves the primary count range when the chance roll succeeds', () => {

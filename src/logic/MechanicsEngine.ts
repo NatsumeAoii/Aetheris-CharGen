@@ -1,7 +1,7 @@
 import { MECHANICS_CONFIG } from '../config'
 import { ACHIEVEMENTS, AFFLICTIONS, CRIMES, FEATS, MARTIAL_ARTS } from '../data/mechanics'
 import type { CharacterCore, GeneratedMechanics, GeneratedPoolEntry, Stats } from '../types'
-import { entry, resolveChance, resolveCount, resolveTier, roleMatches } from './ExpansionUtils'
+import { entry, resolveChance, resolveCount, resolveTier, roleMatches } from './expansion/ExpansionUtils'
 import { PoolEngine } from './PoolEngine'
 
 function mergedStats(character: CharacterCore): Stats {
@@ -20,14 +20,20 @@ function statValue(stats: Stats, statName: string): number {
   return match?.[1] ?? 0
 }
 
+const PREREQUISITE_STAT_ALIASES: Readonly<Record<string, string>> = {
+  constitution: 'endurance',
+}
+
 function meetsPrerequisite(prerequisite: string | null, character: CharacterCore): boolean {
   if (!prerequisite) return true
 
-  const statMatch = prerequisite.match(/\b([A-Za-z]+)\s+(\d+)/i)
-  if (!statMatch) return true
+  const statMatch = prerequisite.match(/^\s*([A-Za-z]+)\s+(\d+)\s+or\s+higher\s*$/i)
+  if (!statMatch) return false
 
   const [, statName, requiredValue] = statMatch
-  return statValue(mergedStats(character), statName) >= Number(requiredValue)
+  const normalizedStatName = statName.toLowerCase()
+  const resolvedStatName = PREREQUISITE_STAT_ALIASES[normalizedStatName] ?? normalizedStatName
+  return statValue(mergedStats(character), resolvedStatName) >= Number(requiredValue)
 }
 
 function normalizeFeat(feat: (typeof FEATS)[number]): GeneratedPoolEntry {
@@ -104,7 +110,7 @@ export const MechanicsEngine = {
         featCandidates,
         resolveCount(MECHANICS_CONFIG.FEATS.COUNT_BY_LEVEL, character.level),
         (feat) => maxFeatTier + 1 - feat.tier,
-        { fallbackPool: FEATS.filter((feat) => feat.tier <= maxFeatTier) },
+        { fallbackPool: featCandidates },
       )
       .map(normalizeFeat)
 

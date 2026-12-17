@@ -3,11 +3,11 @@ import { makeId } from '../lib/idUtils';
 import { getRandomNumber, getRandom } from '../lib/randomUtils';
 import { StatEngine } from './StatEngine';
 import { LoreEngine } from './LoreEngine';
-import { InventoryEngine } from './InventoryEngine';
+import { InventoryEngine } from './inventory/InventoryEngine';
 import { BackstoryEngine } from './BackstoryEngine';
-import { CharacterExpansionEngine } from './CharacterExpansionEngine';
+import { CharacterExpansionEngine } from './expansion/CharacterExpansionEngine';
 import { mergeMagicSpellsIntoSkills } from './MagicEngine';
-import { addInventoryContextItemsToSatchel } from './inventoryContextItems';
+import { addInventoryContextItemsToSatchel } from './inventory/inventoryContextItems';
 import { RACES, ROLES } from '../data/character';
 import type { Character, CharacterCore } from '../types';
 import { normalizeCharacterName } from '../lib/characterInput';
@@ -50,14 +50,14 @@ export const CharacterGenerator = {
      * @param currentGenerationCount Lifetime roll counter — triggers pity-system bonus tiers.
      * @returns A frozen, ready-to-render Character object with pre-sorted skills/titles.
      */
-    generate(name: string = DEFAULT_NAME, currentGenerationCount: number): Character {
+    generate(name: string = DEFAULT_NAME, currentGenerationCount: number, preferredRace?: string | null, preferredRole?: string | null): Character {
         if (Object.keys(RACES).length === 0 || Object.keys(ROLES).length === 0) {
             throw new Error("Core character data (races, roles) is empty.");
         }
 
         const sanitizedName = normalizeCharacterName(name) || DEFAULT_NAME;
 
-        const { race, role } = LoreEngine.assignRaceAndRole();
+        const { race, role } = LoreEngine.assignRaceAndRole(preferredRace, preferredRole);
         const { level, isWanderer } = this.determineCharacterLevel(currentGenerationCount);
         const age = this.determineCharacterAge(level);
 

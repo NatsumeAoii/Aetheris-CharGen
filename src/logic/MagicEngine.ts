@@ -1,7 +1,7 @@
 import { MAGIC_CONFIG } from '../config'
 import { HAZARDS, SPELLS } from '../data/magic'
 import type { CharacterCore, GeneratedMagic, GeneratedPoolEntry, RankedItem } from '../types'
-import { entry, resolveChoice, resolveCount, roleMatches } from './ExpansionUtils'
+import { entry, resolveChoice, resolveCount, roleMatches } from './expansion/ExpansionUtils'
 import { PoolEngine } from './PoolEngine'
 
 const SPELL_SKILL_RANKS = MAGIC_CONFIG.SPELLS.SKILL_RANK_BY_LEVEL_AND_RARITY

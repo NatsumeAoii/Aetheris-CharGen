@@ -25,4 +25,14 @@ describe('LoreEngine guardrails', () => {
       expect(titleTemplates.length, `${rank} title`).toBeGreaterThan(0)
     }
   })
+
+  it('honors valid preferred race and role choices', () => {
+    expect(LoreEngine.assignRaceAndRole('Human', 'Ranger')).toEqual({ race: 'Human', role: 'Ranger' })
+  })
+
+  it('ignores unknown generation preferences safely', () => {
+    const result = LoreEngine.assignRaceAndRole('__missing_race__', '__missing_role__')
+    expect(result.race).toBeTruthy()
+    expect(result.role).toBeTruthy()
+  })
 })

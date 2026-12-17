@@ -8,5 +8,6 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './test/setup.ts',
     css: true,
+    exclude: ['**/.kilo/**', '**/node_modules/**', '**/dist/**'],
   },
 })

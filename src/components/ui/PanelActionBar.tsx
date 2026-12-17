@@ -33,7 +33,7 @@ export function PanelActionBar({ title, eyebrow, actions }: PanelActionBarProps)
             type="button"
             onClick={action.onClick}
             title={action.label}
-            className={`${toneClassMap[action.tone ?? 'secondary']} rounded-md px-3 py-1.5 text-[11px] uppercase tracking-[0.18em]`}
+            className={`${toneClassMap[action.tone ?? 'secondary']} inline-flex min-h-11 items-center justify-center rounded-md px-4 py-2 text-[11px] uppercase tracking-[0.18em]`}
           >
             {action.label}
           </button>

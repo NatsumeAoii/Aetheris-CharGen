@@ -5,6 +5,7 @@ import { valibotResolver } from '@hookform/resolvers/valibot'
 import * as v from 'valibot'
 import { FaDiceD20 } from 'react-icons/fa'
 import { ForgeHero } from '../components/Landing/ForgeHero'
+import { useHistoryStore, type CharacterSnapshot } from '../store/historyStore'
 import { buildCharacterDestination } from './buildCharacterDestination'
 
 export const Route = createFileRoute('/')({
@@ -20,9 +21,65 @@ type FormData = v.InferInput<typeof CharacterFormSchema>
 
 const currentYear = new Date().getFullYear()
 
+function RecentSouls({ entries }: { entries: CharacterSnapshot[] }) {
+  const navigate = useNavigate()
+  const toggleFavorite = useHistoryStore((state) => state.toggleFavorite)
+  const clearHistory = useHistoryStore((state) => state.clearHistory)
+
+  if (entries.length === 0) return null
+
+  return (
+    <section className="cathedral-panel mx-auto w-full max-w-lg rounded-md p-5 md:p-6" aria-labelledby="recent-souls-heading">
+      <div className="flex items-end justify-between gap-3 border-b border-gold-500/10 pb-3">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.28em] text-gold-500/70">Persistent archive</p>
+          <h2 id="recent-souls-heading" className="mt-1 font-serif text-2xl text-parchment-100">Recent Souls</h2>
+        </div>
+        <button
+          type="button"
+          onClick={clearHistory}
+          title="Clear non-favorite characters"
+          className="inline-flex min-h-10 items-center rounded-md border border-gold-900/25 px-2.5 py-1.5 text-[10px] uppercase tracking-[0.16em] text-text-muted transition-colors hover:border-red-500/35 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+        >
+          Clear
+        </button>
+      </div>
+
+      <ul className="mt-3 space-y-2">
+        {entries.slice(0, 6).map((entry) => (
+          <li key={entry.seed} className="flex items-center gap-2 rounded-md border border-gold-900/15 bg-black/12 p-2.5">
+            <button
+              type="button"
+              onClick={() => navigate(buildCharacterDestination({ name: entry.name, seed: entry.seed }))}
+              title={`Reopen ${entry.name}`}
+              className="min-w-0 flex-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+            >
+              <span className="block truncate font-serif text-sm text-parchment-100">{entry.name}</span>
+              <span className="mt-0.5 block truncate text-[10px] uppercase tracking-[0.14em] text-text-muted">
+                Level {entry.level} {entry.role} · {entry.race} · {entry.region}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleFavorite(entry.seed)}
+              aria-label={entry.isFavorite ? `Unfavorite ${entry.name}` : `Favorite ${entry.name}`}
+              aria-pressed={entry.isFavorite}
+              title={entry.isFavorite ? 'Remove favorite' : 'Keep in favorites'}
+              className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md border px-2.5 text-[10px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${entry.isFavorite ? 'border-gold-500/35 bg-gold-500/12 text-gold-200' : 'border-gold-900/20 text-text-muted hover:border-gold-500/30 hover:text-gold-200'}`}
+            >
+              {entry.isFavorite ? 'Saved' : 'Save'}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export function WelcomeScreen() {
   const navigate = useNavigate()
   const lastSubmitRef = useRef(0)
+  const recentEntries = useHistoryStore((state) => state.entries)
 
   const {
     register,
@@ -76,13 +133,15 @@ export function WelcomeScreen() {
                     placeholder="Optional name"
                     maxLength={100}
                     title="Optional character name"
+                    aria-invalid={errors.name ? true : undefined}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
                     className="w-full bg-transparent text-parchment-100 placeholder:text-text-placeholder focus:shadow-none focus:outline-none"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={handleRandomName}
-                  className="cathedral-button-secondary flex h-10 w-10 shrink-0 items-center justify-center rounded-md px-0 text-sm"
+                  className="cathedral-button-secondary flex h-11 w-11 shrink-0 items-center justify-center rounded-md px-0 text-sm"
                   aria-label="Roll Random Name"
                   title="Roll a random name"
                 >
@@ -90,7 +149,7 @@ export function WelcomeScreen() {
                 </button>
               </div>
               {errors.name ? (
-                <p className="animate-fade-in pl-1 text-left text-xs text-red-300">
+                <p id="name-error" role="status" className="animate-fade-in pl-1 text-left text-xs text-red-300">
                   Warning: {errors.name.message}
                 </p>
               ) : null}
@@ -111,11 +170,13 @@ export function WelcomeScreen() {
                   placeholder="Optional seed"
                   maxLength={512}
                   title="Optional seed for repeatable generation"
+                  aria-invalid={errors.seed ? true : undefined}
+                  aria-describedby={errors.seed ? 'seed-error' : undefined}
                   className="w-full bg-transparent font-mono text-sm text-parchment-100 placeholder:text-text-placeholder focus:shadow-none focus:outline-none"
                 />
               </div>
               {errors.seed ? (
-                <p className="animate-fade-in pl-1 text-left text-xs text-red-300">
+                <p id="seed-error" role="status" className="animate-fade-in pl-1 text-left text-xs text-red-300">
                   Warning: {errors.seed.message}
                 </p>
               ) : null}
@@ -134,6 +195,8 @@ export function WelcomeScreen() {
             </button>
           </form>
         </section>
+
+        <RecentSouls entries={recentEntries} />
 
         <div className="flex items-center justify-center gap-2.5 text-center font-mono text-[11px] uppercase tracking-[0.20em] text-text-muted">
           <span>Character Fantasy Generator</span>

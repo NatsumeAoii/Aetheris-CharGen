@@ -85,7 +85,7 @@ Common UI patterns include:
 
 Inventory UI lives mostly under `src/components/Inventory/`. Vault, crafting, and stable panels are lazy-loaded from `InventoryPanel`.
 
-Inventory placement and movement use centralized slot definitions in `src/data/inventory/slots.ts` and request validation in `src/logic/InventoryMoveEngine.ts`. Bestiary-backed companions and mounts are surfaced through the stable UI rather than as standalone routes.
+Inventory placement and movement use centralized slot definitions in `src/data/inventory/slots.ts` and request validation in `src/logic/inventory/InventoryMoveEngine.ts`. Bestiary-backed companions and mounts are surfaced through the stable UI rather than as standalone routes.
 
 ### Data and Config
 

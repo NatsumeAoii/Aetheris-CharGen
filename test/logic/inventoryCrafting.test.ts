@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { GeneratedPoolEntry, Inventory, Item } from '../../src/types'
-import { buildInventoryCraftingState } from '../../src/logic/inventoryCrafting'
+import { buildInventoryCraftingState, craftInventoryRecipe } from '../../src/logic/inventory/inventoryCrafting'
 
 function makeItem(overrides: Partial<Item>): Item {
   return {
@@ -77,5 +77,36 @@ describe('buildInventoryCraftingState', () => {
       available: 1,
       missing: 1,
     })
+  })
+
+  it('consumes materials and adds unique crafted output atomically', () => {
+    const inventory = makeInventory([
+      makeItem({ id: 'healweed-1', name: 'Healweed' }),
+      makeItem({ id: 'water-1', name: 'Fresh Water' }),
+      makeItem({ id: 'shard-1', name: 'Crystal Shard' }),
+    ])
+
+    const result = craftInventoryRecipe(inventory, [makeRecipeEntry({ id: 'crude_health_potion' })], 'crude_health_potion', 0)
+
+    expect(result.status).toBe('crafted')
+    if (result.status !== 'crafted') throw new Error('Expected crafting to succeed')
+    expect(result.inventory.backpack).toHaveLength(1)
+    expect(result.inventory.backpack[0]).toMatchObject({ id: 'crafted_crude_health_potion_1', name: 'Crude Health Potion' })
+    expect(inventory.backpack).toHaveLength(3)
+  })
+
+  it('rejects a crafted output that exceeds the explicit weight capacity without consuming materials', () => {
+    const inventory = makeInventory([
+      makeItem({ id: 'healweed-1', name: 'Healweed', weight: 1 }),
+      makeItem({ id: 'water-1', name: 'Fresh Water', weight: 1 }),
+      makeItem({ id: 'shard-1', name: 'Crystal Shard', weight: 1 }),
+    ])
+    inventory.equipment = { BODY: makeItem({ id: 'heavy-armor', name: 'Heavy Armor', type: 'ARMOR', weight: 3 }) }
+    inventory.weight = { current: 6, max: 3 }
+
+    const result = craftInventoryRecipe(inventory, [makeRecipeEntry({ id: 'crude_health_potion' })], 'crude_health_potion', 0)
+
+    expect(result).toMatchObject({ status: 'rejected', reason: 'weight-capacity' })
+    expect(inventory.backpack).toHaveLength(3)
   })
 })

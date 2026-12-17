@@ -32,10 +32,9 @@ export async function copyToClipboard(
     textarea.value = text;
     textarea.style.position = 'fixed';
     textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-
     try {
+        document.body.appendChild(textarea);
+        textarea.select();
         const copied = document.execCommand('copy');
         if (!copied) {
             toast.error('Failed to copy.');
@@ -48,6 +47,6 @@ export async function copyToClipboard(
         toast.error('Failed to copy.');
         return false;
     } finally {
-        document.body.removeChild(textarea);
+        textarea.remove();
     }
 }

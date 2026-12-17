@@ -16,6 +16,15 @@ export interface BackstoryContext {
     titles: string[];
     specialPowers: string[];
     highestStat: string;
+    gender?: 'Male' | 'Female';
+    /** Pronouns resolved from gender, defaulting to neutral. */
+    pronouns: {
+        subject: 'he' | 'she' | 'they';
+        object: 'him' | 'her' | 'them';
+        possessive: 'his' | 'her' | 'their';
+        possessivePronoun: 'his' | 'hers' | 'theirs';
+        reflexive: 'himself' | 'herself' | 'themself';
+    };
 }
 
 export type TemplateFn = (c: BackstoryContext) => string;
@@ -229,7 +238,7 @@ export const PRESENT_LOW: TemplateFn[] = [
     (c) => `Most ${c.role}s at this age have a collection of trophies. ${c.name} has a collection of near-death experiences and IOUs.`,
     (c) => `Currently, ${c.name} is level ${c.level} and trying to figure out which end of the weapon goes in the enemy.`,
     (c) => `At ${c.age} years old, ${c.name} has achieved the impressive feat of not dying yet.`,
-    (c) => `${c.name} is level ${c.level}. Their mother is very proud, or at least she pretends to be.`,
+    (c) => `${c.name} is level ${c.level}. ${c.pronouns.possessive.charAt(0).toUpperCase() + c.pronouns.possessive.slice(1)} mother is very proud, or at least she pretends to be.`,
     (c) => `The road to level ${c.level} was paved with dignity. ${c.name} tripped over most of it.`,
     (c) => `${c.name} fights with the grace of a drunken cow, but hey, level ${c.level} is level ${c.level}.`,
 ];

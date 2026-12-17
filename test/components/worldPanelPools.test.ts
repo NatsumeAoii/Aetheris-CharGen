@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { WORLD_CONFIG } from '../../src/config'
 import { makeTestCharacter } from '../makeTestCharacter'
-import { buildWorldPanelPools } from '../../src/components/worldPanelPools'
+import { buildWorldPanelPools } from '../../src/components/panels/worldPanelPools'
 
 describe('buildWorldPanelPools', () => {
   it('limits revealed world pools to character-specific slices', () => {

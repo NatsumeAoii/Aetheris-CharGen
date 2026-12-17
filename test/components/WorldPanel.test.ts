@@ -2,7 +2,7 @@ import React from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { WorldPanel } from '../../src/components/WorldPanel'
+import { WorldPanel } from '../../src/components/panels/WorldPanel'
 import { makeTestCharacter } from '../makeTestCharacter'
 
 describe('WorldPanel', () => {

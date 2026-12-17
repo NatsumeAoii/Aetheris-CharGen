@@ -13,6 +13,7 @@ const mulberry32 = (a: number) => {
 }
 
 let randomFunc = Math.random;
+let seeded = false;
 const INVALID_RANDOM_NUMBER_FALLBACK = 0;
 
 /**
@@ -22,24 +23,31 @@ const INVALID_RANDOM_NUMBER_FALLBACK = 0;
 export const setSeed = (seed: string | number | null) => {
     if (seed === null || seed === undefined) {
         randomFunc = Math.random;
+        seeded = false;
         return;
     }
 
     let seedInt = 0;
     if (typeof seed === 'string') {
+        // Defense-in-depth: cap iteration length even if normalization was bypassed
+        const safeSeed = seed.length > 512 ? seed.slice(0, 512) : seed;
         let h = 0xdeadbeef;
-        for (let i = 0; i < seed.length; i++) {
-            h = Math.imul(h ^ seed.charCodeAt(i), 2654435761);
+        for (let i = 0; i < safeSeed.length; i++) {
+            h = Math.imul(h ^ safeSeed.charCodeAt(i), 2654435761);
         }
         seedInt = (h ^ h >>> 16) >>> 0;
     } else {
-        seedInt = seed;
+        seedInt = Number.isFinite(seed) ? seed : 0;
     }
 
     randomFunc = mulberry32(seedInt);
+    seeded = true;
 }
 
 export const getRandom = () => randomFunc();
+
+/** True only while the deterministic PRNG is active. */
+export const isSeededRandom = () => seeded;
 
 export function getRandomElement<T>(sourceArray: T[] | readonly T[]): T | undefined {
     if (!Array.isArray(sourceArray) || sourceArray.length === 0) {

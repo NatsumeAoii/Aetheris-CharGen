@@ -22,6 +22,19 @@ coverage/
 !.env.example
 !.env.*.example
 *.local
+.kilo
+_legacy
+
+# Scratch / temp
+_tmp_*
+*.tmp
+*.orig
+nul
+dev/
+temp/
+tmp/
+scratch/
+prototype-redesign/
 
 # Tool caches
 .vite/
@@ -35,6 +48,7 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+desktop.ini
 *.suo
 *.ntvs*
 *.njsproj
@@ -46,3 +60,4 @@ Thumbs.db
 .netlify/
 worktrees/
 .superpowers/
+plans/

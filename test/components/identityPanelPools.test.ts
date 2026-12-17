@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { IDENTITY_CONFIG } from '../../src/config'
 import { BONDS, PSYCHOLOGICAL_TRAITS, QUIRKS, SECRETS } from '../../src/data/identity'
 import { makeTestCharacter } from '../makeTestCharacter'
-import { buildIdentityPanelPools } from '../../src/components/identityPanelPools'
+import { buildIdentityPanelPools } from '../../src/components/panels/identityPanelPools'
 
 describe('buildIdentityPanelPools', () => {
   it('keeps known identity entries pinned in the revealed pools', () => {

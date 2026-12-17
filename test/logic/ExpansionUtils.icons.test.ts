@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ICON_REGISTRY } from '../../src/data/inventory/icons'
-import { entry } from '../../src/logic/ExpansionUtils'
+import { entry } from '../../src/logic/expansion/ExpansionUtils'
 
 describe('ExpansionUtils icon enrichment', () => {
   it('adds a registered icon to normalized generated entries from broad descriptor fields', () => {

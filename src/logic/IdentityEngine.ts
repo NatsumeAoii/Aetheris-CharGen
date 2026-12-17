@@ -1,7 +1,19 @@
 import { IDENTITY_CONFIG } from '../config'
-import { BONDS, PSYCHOLOGICAL_TRAITS, QUIRKS, SECRETS } from '../data/identity'
+import {
+  BONDS,
+  FLAVOUR_CATCHPHRASES,
+  FLAVOUR_FAVOURITE_DRINKS,
+  FLAVOUR_FAVOURITE_FOODS,
+  FLAVOUR_HATES,
+  FLAVOUR_HOBBIES,
+  FLAVOUR_LOVES,
+  PSYCHOLOGICAL_TRAITS,
+  QUIRKS,
+  SECRETS,
+} from '../data/identity'
+import { getRandomElement, getRandomElements } from '../lib/randomUtils'
 import type { CharacterCore, GeneratedIdentity, GeneratedPoolEntry } from '../types'
-import { entry, pickVariant, resolveChance, resolveCount } from './ExpansionUtils'
+import { entry, pickVariant, resolveChance, resolveCount, slugify } from './expansion/ExpansionUtils'
 import { PoolEngine } from './PoolEngine'
 
 function normalizeBond(bond: (typeof BONDS)[number]): GeneratedPoolEntry {
@@ -78,6 +90,25 @@ export const IdentityEngine = {
       .pickManyWeighted(PSYCHOLOGICAL_TRAITS, psychologicalCount, (trait) => trait.weight)
       .map(normalizePsychology)
 
-    return { bonds, quirks, secrets, psychologicalTraits }
+    const flavourEntry = (category: string, phrase: string, index: number, description: string): GeneratedPoolEntry =>
+      entry({
+        id: `flavour_${slugify(category)}_${index}`,
+        name: phrase,
+        category,
+        description,
+      })
+
+    const flavour: GeneratedPoolEntry[] = [
+      flavourEntry('Hobby', getRandomElement(FLAVOUR_HOBBIES) ?? 'Collecting quiet pastimes', 0, 'A pastime pursued with stubborn enthusiasm.'),
+      ...getRandomElements(FLAVOUR_LOVES, 2).map((phrase, index) =>
+        flavourEntry('Loves', phrase, index, 'Things that reliably improve a bad day.')),
+      ...getRandomElements(FLAVOUR_HATES, 2).map((phrase, index) =>
+        flavourEntry('Hates', phrase, index, 'Things that reliably ruin one.')),
+      flavourEntry('Favourite food', getRandomElement(FLAVOUR_FAVOURITE_FOODS) ?? 'A hot supper by the fire', 0, 'The meal they would walk miles for.'),
+      flavourEntry('Favourite drink', getRandomElement(FLAVOUR_FAVOURITE_DRINKS) ?? 'A hot drink by the fire', 0, 'Their preferred cup, ordered without thinking.'),
+      flavourEntry('Catchphrase', getRandomElement(FLAVOUR_CATCHPHRASES) ?? '"Well now."', 0, 'A saying that escapes before thinking can object.'),
+    ]
+
+    return { bonds, quirks, secrets, psychologicalTraits, flavour }
   },
 }

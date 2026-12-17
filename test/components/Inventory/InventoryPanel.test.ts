@@ -156,7 +156,9 @@ describe('InventoryPanel', () => {
 
     await user.click(screen.getByRole('tab', { name: 'Stable' }))
 
-    expect(await screen.findByRole('heading', { name: 'Character Stable' })).toBeInTheDocument()
+    // The Stable tab is lazy-loaded; allow extra time for the chunk under
+    // heavy test-runner load so the skeleton wait never times out early.
+    expect(await screen.findByRole('heading', { name: 'Character Stable' }, { timeout: 5000 })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Riding Horse' })).toBeInTheDocument()
     expect(screen.getAllByText('Canvas Saddlebag').length).toBeGreaterThan(0)
     expect(screen.getByRole('heading', { name: 'Bloodhound' })).toBeInTheDocument()
@@ -211,7 +213,7 @@ describe('InventoryPanel', () => {
     }))
 
     await user.click(screen.getByRole('tab', { name: 'Stable' }))
-    await user.click(await screen.findByRole('button', { name: 'Select favorite mount: Bridled Courser' }))
+    await user.click(await screen.findByRole('button', { name: 'Select favorite mount: Bridled Courser' }, { timeout: 5000 }))
 
     expect(onBestiaryChange).toHaveBeenCalledWith(expect.objectContaining({
       mount: expect.objectContaining({ name: 'Bridled Courser' }),
@@ -248,6 +250,6 @@ describe('InventoryPanel', () => {
     render(React.createElement(InventoryPanel, props))
 
     expect(screen.getByRole('tab', { name: 'Stable' })).toHaveAttribute('aria-selected', 'true')
-    expect(await screen.findByRole('heading', { name: 'Character Stable' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Character Stable' }, { timeout: 5000 })).toBeInTheDocument()
   })
 })

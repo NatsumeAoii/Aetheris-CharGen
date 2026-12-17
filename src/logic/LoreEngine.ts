@@ -18,18 +18,28 @@ function reportLoreWarning(message: string): void {
 }
 
 export const LoreEngine = {
-    assignRaceAndRole() {
-        if (getRandom() < GENERATION_CONSTANTS.PROBABILITY.UNLOGICAL_COMBO_BYPASS_CHANCE) {
-            return { race: getRandomElement(RACE_NAMES) ?? 'Human', role: getRandomElement(ROLE_NAMES) ?? 'Warrior' };
+    assignRaceAndRole(preferredRace?: string | null, preferredRole?: string | null) {
+        if (RACE_NAMES.length === 0 || ROLE_NAMES.length === 0) {
+            reportLoreWarning('[LoreEngine] RACE_NAMES or ROLE_NAMES is empty — data may have failed to load.');
+            return { race: 'Human', role: 'Warrior' };
         }
 
-        const race = getRandomElement(RACE_NAMES) ?? 'Human';
-
+        const race = preferredRace && RACES[preferredRace]
+            ? preferredRace
+            : getRandomElement(RACE_NAMES) ?? 'Human';
         const invalidRoles = new Set<string>();
         for (const combo of unlogicalCombinations) {
             if (combo.races.includes(race)) {
                 combo.roles.forEach(role => invalidRoles.add(role));
             }
+        }
+
+        if (preferredRole && ROLES[preferredRole] && (!invalidRoles.has(preferredRole) || getRandom() < GENERATION_CONSTANTS.PROBABILITY.UNLOGICAL_COMBO_BYPASS_CHANCE)) {
+            return { race, role: preferredRole };
+        }
+
+        if (getRandom() < GENERATION_CONSTANTS.PROBABILITY.UNLOGICAL_COMBO_BYPASS_CHANCE) {
+            return { race, role: getRandomElement(ROLE_NAMES) ?? 'Warrior' };
         }
 
         const validRoles = ROLE_NAMES.filter(role => !invalidRoles.has(role));
@@ -69,12 +79,16 @@ export const LoreEngine = {
         const isHighLevel = level >= SPECIAL_POWERS.HIGH_LEVEL_THRESHOLD;
         const powerRange = isHighLevel ? SPECIAL_POWERS.VALUE_RANGE.HIGH_LEVEL : SPECIAL_POWERS.VALUE_RANGE.LOW_LEVEL;
 
+        const eligiblePowers = specialPowersConfig.filter(
+            (powerConfig) => powerConfig.id && (powerConfig.roles?.includes(role) || powerConfig.races?.includes(race)),
+        );
+        const selectedPowers = eligiblePowers.length > SPECIAL_POWERS.MAX_ELIGIBLE_POWERS
+            ? getRandomElements(eligiblePowers, SPECIAL_POWERS.MAX_ELIGIBLE_POWERS)
+            : eligiblePowers;
+
         const specialPowers: Record<string, number> = {};
-        for (const powerConfig of specialPowersConfig) {
-            const isEligible = powerConfig.roles?.includes(role) || powerConfig.races?.includes(race);
-            if (powerConfig.id && isEligible) {
-                specialPowers[powerConfig.id] = getRandomNumber(powerRange.min, powerRange.max);
-            }
+        for (const powerConfig of selectedPowers) {
+            specialPowers[powerConfig.id] = getRandomNumber(powerRange.min, powerRange.max);
         }
         return specialPowers;
     },

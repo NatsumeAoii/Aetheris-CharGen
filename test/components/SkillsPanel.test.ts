@@ -2,7 +2,7 @@ import React from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { SkillsPanel } from '../../src/components/SkillsPanel'
+import { SkillsPanel } from '../../src/components/panels/SkillsPanel'
 import type { GeneratedPoolEntry } from '../../src/types'
 
 const summon: GeneratedPoolEntry = {

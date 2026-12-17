@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { getIcon, resolveIconName } from '../../data/inventory/icons';
 import { isItemSlot } from '../../data/inventory/slots';
 import { getRaritySlotClass, getRarityTextClass } from '../../lib/rarityUtils';
-import type { InventoryMoveRequest, InventoryMoveSource, InventoryMoveTarget } from '../../logic/InventoryMoveEngine';
+import type { InventoryMoveRequest, InventoryMoveSource, InventoryMoveTarget } from '../../logic/inventory/InventoryMoveEngine';
 import type { Item } from '../../types';
 import { getItemMechanicalRows, type TooltipRowTone } from './itemTooltipRows';
 import { calculateTooltipPosition, type TooltipPosition } from './tooltipPosition';

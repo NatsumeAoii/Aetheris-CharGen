@@ -88,36 +88,36 @@
     --shadow-1: 0 4px 12px rgb(0 0 0 / 0.25);
     --shadow-2: 0 10px 30px rgb(0 0 0 / 0.45);
     --shadow-glow: 0 0 20px rgb(0 0 0 / 0.5);
-    --shadow-accent: 0 0 15px rgb(230 184 0 / 0.2);
+    --shadow-accent: 0 0 15px rgb(200 162 74 / 0.2);
 
     /* --------------------------------------------------------------------- */
     /* Base Color Palette (DARK)                                             */
     /* --------------------------------------------------------------------- */
 
     /* Background Surfaces */
-    --base-bg-950: #1c1b1a;
-    --base-bg-900: #262422;
-    --base-bg-850: #2d2a28;
-    --base-bg-800: #332f2c;
-    --base-bg-700: #1a1918;
+    --base-bg-950: #161311;
+    --base-bg-900: #1e1a16;
+    --base-bg-850: #26211c;
+    --base-bg-800: #2f2923;
+    --base-bg-700: #13110f;
 
     /* Text Colors */
-    --base-text-100: #e6dac7;
-    --base-text-200: #cec3b0;
-    --base-text-300: #9e9589;
+    --base-text-100: #e8dcc8;
+    --base-text-200: #cfc2a8;
+    --base-text-300: #9a8f7a;
 
     /* Accent Colors */
-    --base-accent-100: #fce7cf;
-    --base-accent-400: #e6b800;
-    --base-accent-500: #caa03a;
-    --base-accent-600: #a9801d;
-    --base-accent-900: #4a4238;
+    --base-accent-100: #f2e3c2;
+    --base-accent-400: #c8a24a;
+    --base-accent-500: #a88432;
+    --base-accent-600: #866520;
+    --base-accent-900: #3f3526;
 
     /* RGB Helpers for alpha compositing */
-    --rgb-gold: 230 184 0;
-    --rgb-ember: 255 100 50;
-    --rgb-sapphire: 60 140 255;
-    --rgb-emerald: 40 200 130;
+    --rgb-gold: 200 162 74;
+    --rgb-ember: 184 90 56;
+    --rgb-sapphire: 86 126 164;
+    --rgb-emerald: 88 140 96;
 
     /* --------------------------------------------------------------------- */
     /* Semantic Color Tokens (DARK)                                          */
@@ -130,15 +130,15 @@
     --c-text: var(--base-text-100);
     --c-muted: var(--base-text-300);
 
-    --c-border: #4a4238;
-    --c-border-strong: #7a5f22;
+    --c-border: #4a4034;
+    --c-border-strong: #7a6132;
 
     --c-primary: var(--base-accent-400);
     --c-primary-contrast: var(--base-bg-950);
 
-    --c-danger: #ef4444;
-    --c-warning: #f59e0b;
-    --c-success: #22c55e;
+    --c-danger: #c45a4a;
+    --c-warning: #d49a42;
+    --c-success: #6a9a62;
 
     --c-focus: rgb(var(--rgb-gold) / 0.38);
 
@@ -204,7 +204,7 @@
     --inv-slot-ghost: rgb(255 255 255 / 0.06);
     --inv-silhouette-color: rgb(255 255 255 / 0.04);
     --inv-silhouette-opacity: 0.8;
-    --inv-icon-color: #ffd058;
+    --inv-icon-color: #d4b15a;
 
     /* --------------------------------------------------------------------- */
     /* Resource Colors (DARK)                                                */
@@ -332,26 +332,26 @@
     color-scheme: light;
 
     /* Match overlays/rings to darker bronze-gold */
-    --rgb-gold: 160 116 28;
+    --rgb-gold: 152 104 34;
 
-    /* Background Surfaces (Light Parchment) */
-    --base-bg-950: #dccfbc;
-    --base-bg-900: #e6dac7;
-    --base-bg-850: #efe5d4;
-    --base-bg-800: #d4c5b0;
-    --base-bg-700: #c6b59d;
+    /* Background Surfaces (Aged Parchment) */
+    --base-bg-950: #d8ccb3;
+    --base-bg-900: #e5dcc8;
+    --base-bg-850: #eee6d5;
+    --base-bg-800: #cdc0a3;
+    --base-bg-700: #beb08f;
 
-    /* Text Colors (Dark Ink) */
-    --base-text-100: #1a120b;
-    --base-text-200: #3e2e20;
-    --base-text-300: #5c4832;
+    /* Text Colors (Iron-gall Ink) */
+    --base-text-100: #1c1814;
+    --base-text-200: #3d342a;
+    --base-text-300: #5e5242;
 
-    /* Accent Colors (Copper/Terracotta - distinct from dark mode gold) */
-    --base-accent-100: #8b5a2b;
-    --base-accent-400: #cd7f32;
-    --base-accent-500: #b8860b;
-    --base-accent-600: #a0522d;
-    --base-accent-900: #5d3a1a;
+    /* Accent Colors (Oxidized Bronze) */
+    --base-accent-100: #6f4f1d;
+    --base-accent-400: #a06a24;
+    --base-accent-500: #8a5a18;
+    --base-accent-600: #7a4a16;
+    --base-accent-900: #4a3418;
 
     /* Semantic overrides - EXPLICIT for light mode */
     --c-bg: var(--base-bg-950);
@@ -363,7 +363,7 @@
     --c-primary-contrast: var(--base-text-100);
 
     --c-border: #b09f80;
-    --c-border-strong: #8f7a55;
+    --c-border-strong: #8a7452;
     --c-focus: rgb(var(--rgb-gold) / 0.45);
 
     /* Legacy compat overrides for light mode */
@@ -384,7 +384,7 @@
     --shadow-1: 0 4px 12px rgb(45 35 20 / 0.10);
     --shadow-2: 0 10px 30px rgb(45 35 20 / 0.15);
     --shadow-glow: 0 0 20px rgb(45 35 20 / 0.12);
-    --shadow-accent: 0 0 15px rgb(160 116 28 / 0.15);
+    --shadow-accent: 0 0 15px rgb(152 104 34 / 0.15);
 
     /* Legacy compat overrides */
     --token-accent-soft: rgb(var(--rgb-gold) / 0.12);

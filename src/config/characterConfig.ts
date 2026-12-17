@@ -50,6 +50,12 @@ export const CHARACTER_CONFIG = {
       HIGH_LEVEL: { min: 50, max: 100 },
     },
     HIGH_LEVEL_THRESHOLD: 100,
+    // Cap on eligible powers granted per character (seeded sample when
+    // exceeded). The pool doubled 15 -> 30 archetype entries; without a
+    // cap ~10% of race/role combos stacked 12 powers (4 archetypes).
+    // 9 keeps the best coverage (zero-power rate fell 39% -> 12%) while
+    // trimming only the extreme tail.
+    MAX_ELIGIBLE_POWERS: 9,
   },
 
   SKILL_COST_TABLE: {

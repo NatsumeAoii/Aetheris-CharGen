@@ -1,4 +1,7 @@
-import type { PotionStats } from '../data/inventory/types'
+import type { PotionStats } from './potionStats'
+import type { GeneratedLegendaryIdentity } from './legendaryIdentity'
+
+export * from './legendaryIdentity'
 
 // Basic Stat Dictionary
 export type Stats = Record<string, number>;
@@ -145,6 +148,8 @@ export interface GeneratedIdentity {
     quirks: GeneratedPoolEntry[];
     secrets: GeneratedPoolEntry[];
     psychologicalTraits: GeneratedPoolEntry[];
+    /** Hobby, loves, hates, favourite food/drink, and catchphrase (see data/identity/flavourSheet). */
+    flavour?: GeneratedPoolEntry[];
 }
 
 export interface GeneratedWorldContext {
@@ -173,10 +178,12 @@ export interface GeneratedBestiary {
     mountBags: GeneratedPoolEntry[];
     pets: GeneratedPoolEntry[];
     summons: GeneratedPoolEntry[];
+    dreadBeasts: GeneratedPoolEntry[];
     mount: GeneratedPoolEntry | null;
     mountBag: GeneratedPoolEntry | null;
     pet: GeneratedPoolEntry | null;
     summon: GeneratedPoolEntry | null;
+    dreadBeast: GeneratedPoolEntry | null;
     favoriteMount: GeneratedPoolEntry | null;
     favoritePet: GeneratedPoolEntry | null;
 }
@@ -197,6 +204,7 @@ export interface CharacterExpansions {
     mechanics: GeneratedMechanics;
     bestiary: GeneratedBestiary;
     inventoryContext: GeneratedInventoryContext;
+    legendaryIdentity: GeneratedLegendaryIdentity;
 }
 
 export type CharacterCore = {

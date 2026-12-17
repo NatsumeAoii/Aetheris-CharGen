@@ -1090,6 +1090,7 @@ const DATA_ICON_ID_FALLBACKS = {
     'belt_charm',
     'belt_pouch',
     'utility_belt',
+    'bandolier',
   ],
   GiBookCover: [
     'journal',
@@ -1175,6 +1176,7 @@ const DATA_ICON_ID_FALLBACKS = {
   ],
   GiEarring: [
     'earring',
+    'ear_cuff',
   ],
   GiEnergyArrow: [
     'special_arrows',
@@ -1187,6 +1189,7 @@ const DATA_ICON_ID_FALLBACKS = {
   ],
   GiFlangedMace: [
     'mace',
+    'flail',
   ],
   GiFlute: [
     'wind_instrument',
@@ -1199,10 +1202,12 @@ const DATA_ICON_ID_FALLBACKS = {
     'relic',
     'fetish',
     'jewelry',
+    'pendant',
   ],
   GiGems: [
     'gem',
     'soul_gem',
+    'prayer_beads',
   ],
   GiGloves: [
     'gloves',
@@ -1242,6 +1247,7 @@ const DATA_ICON_ID_FALLBACKS = {
   ],
   GiLockpicks: [
     'lockpicks',
+    'tool_roll',
   ],
   GiLyre: [
     'string_instrument',
@@ -1306,6 +1312,7 @@ const DATA_ICON_ID_FALLBACKS = {
   GiRing: [
     'ring',
     'signet',
+    'thumb_ring',
   ],
   GiRobe: [
     'robe',
@@ -1313,6 +1320,7 @@ const DATA_ICON_ID_FALLBACKS = {
   GiRock: [
     'fire_starter',
     'hygiene',
+    'sling',
   ],
   GiRopeway: [
     'rope',
@@ -1334,6 +1342,7 @@ const DATA_ICON_ID_FALLBACKS = {
     'quick_hp',
     'quick_mp',
     'quick_stamina',
+    'alchemical_flask',
   ],
   GiRuneStone: [
     'rune_stone',
@@ -1344,6 +1353,7 @@ const DATA_ICON_ID_FALLBACKS = {
   GiScrollUnfurled: [
     'utility_scroll',
     'scroll_case',
+    'bedroll',
   ],
   GiShinyApple: [
     'fruit',
@@ -1364,6 +1374,7 @@ const DATA_ICON_ID_FALLBACKS = {
   ],
   GiSpear: [
     'spear',
+    'javelin',
   ],
   GiSpellBook: [
     'tome',
@@ -1391,6 +1402,38 @@ const DATA_ICON_ID_FALLBACKS = {
   ],
   GiWoodPile: [
     'wood',
+  ],
+  GiPointySword: [
+    'rapier',
+  ],
+  GiWarhammer: [
+    'warhammer',
+    'throwing_hammer',
+  ],
+  GiRopeCoil: [
+    'whip',
+    'weighted_net',
+  ],
+  GiSpearHook: [
+    'polearm',
+  ],
+  GiFist: [
+    'claws',
+  ],
+  GiHeraldicSun: [
+    'brooch',
+  ],
+  GiWaterBottle: [
+    'waterskin',
+  ],
+  GiLockedChest: [
+    'strongbox',
+  ],
+  GiHerbsBundle: [
+    'medicine_satchel',
+  ],
+  GiBlackHoleBolas: [
+    'bola',
   ],
 } satisfies Partial<Record<IconName, readonly string[]>>
 

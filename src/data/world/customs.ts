@@ -338,8 +338,8 @@ export const CUSTOMS: Custom[] = [
     variations: [
       { name: "The Scale-Touch", desc: "Pressing foreheads together to read thermal patterns and emotions." },
       { name: "The Tongue-Flick", desc: "Tasting the air around a stranger to determine their truthfulness." },
-      { name: "The Wing-Flare", desc: "Draconic kin flair their cloaks or wings to show total wingspan." },
-      { name: "The Hiss-Rattle", desc: "A low vibration from the throat to show readiness perfectly safely without violence." },
+      { name: "The Wing-Flare", desc: "Draconic kin flare their cloaks or wings to show total wingspan." },
+      { name: "The Hiss-Rattle", desc: "A low vibration from the throat to show readiness without violence." },
       { name: "The Tail-Thump", desc: "Slapping a heavy tail onto the dirt twice to acknowledge presence." }
     ]
   },

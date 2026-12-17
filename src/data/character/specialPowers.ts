@@ -176,6 +176,161 @@ const POWER_DEFINITIONS: Record<string, Omit<SpecialPowerDef, 'id'>> = {
         roleNames: ["Rogue", "Assassin", "Scout", "Thief", "Shadow Dancer", "Shadowblade", "Shadow Infiltrator", "Infernal Assassin", "Shadow Hunter", "Master Assassin", "Grandmaster Spy"],
         raceNames: ["Doppelganger", "Shapeshifter", "Changeling", "Werewolf", "Lupine", "Feline"],
     },
+
+    // ==========================================
+    // FERAL POWER
+    // ==========================================
+    feralPower_passive: {
+        name: 'Wildwood Instincts',
+        description: 'The bearer reads sign the way scholars read books: bent grass, alarm calls, and the smell of weather.',
+        tier: 'passive',
+        effect: 'Tracking checks improved. Wild animals are reluctant to attack unless cornered or starving.',
+        cooldown: 0,
+        roleNames: ["Ranger", "Beastmaster", "Hunter", "Woodsman", "Falconer", "Beast Tamer", "Feral Bladesman", "Monster Hunter", "Shepherd", "Skirmisher"],
+        raceNames: ["Werewolf", "Lupine", "Feline", "Centaur", "Satyr", "Faun", "Half-Orc", "Orc", "Bugbear"],
+    },
+    feralPower_active: {
+        name: 'Pounce of the Hunt',
+        description: 'A bursting leap that closes distance in a blink, landing with claws, blade, or bad intentions.',
+        tier: 'active',
+        effect: 'Leap up to 30 feet to a target and strike with bonus damage. The target may be knocked prone.',
+        cooldown: 25,
+        roleNames: ["Ranger", "Beastmaster", "Hunter", "Woodsman", "Falconer", "Beast Tamer", "Feral Bladesman", "Monster Hunter", "Shepherd", "Skirmisher"],
+        raceNames: ["Werewolf", "Lupine", "Feline", "Centaur", "Satyr", "Faun", "Half-Orc", "Orc", "Bugbear"],
+    },
+    feralPower_ultimate: {
+        name: 'Alpha Roar',
+        description: 'A primal roar that shakes dust from beams and courage from anything that was planning to fight back.',
+        tier: 'ultimate',
+        effect: 'All enemies within 30 feet are frightened and flee for 5 seconds. Allies within range gain a surge of speed.',
+        cooldown: 240,
+        roleNames: ["Ranger", "Beastmaster", "Hunter", "Woodsman", "Falconer", "Beast Tamer", "Feral Bladesman", "Monster Hunter", "Shepherd", "Skirmisher"],
+        raceNames: ["Werewolf", "Lupine", "Feline", "Centaur", "Satyr", "Faun", "Half-Orc", "Orc", "Bugbear"],
+    },
+
+    // ==========================================
+    // RUNEWARD POWER
+    // ==========================================
+    runewardPower_passive: {
+        name: 'Stone Etchings',
+        description: 'Runes the bearer sketches in chalk, stone, or frost linger after the hand has gone.',
+        tier: 'passive',
+        effect: 'Warded objects resist tampering. Nearby traps and hidden inscriptions become easier to notice.',
+        cooldown: 0,
+        roleNames: ["Runelord", "Runesmith", "Runecarver", "Runeblade", "Arcane Warden", "Mystic Knight", "Spellsword", "Arcanist", "Scholar", "Artificer"],
+        raceNames: ["Dwarf", "Duergar", "Gnome", "Half-Gnome", "High Elf", "Elf", "Moon Elf", "Sun Elf"],
+    },
+    runewardPower_active: {
+        name: 'Word of Warding',
+        description: 'A spoken rune flares on the bearer\'s weapon or shield, turning a blow aside with a crack of light.',
+        tier: 'active',
+        effect: 'Next incoming attack is negated and the attacker takes 10 force damage. Weapon gains +10 damage for 20 seconds.',
+        cooldown: 35,
+        roleNames: ["Runelord", "Runesmith", "Runecarver", "Runeblade", "Arcane Warden", "Mystic Knight", "Spellsword", "Arcanist", "Scholar", "Artificer"],
+        raceNames: ["Dwarf", "Duergar", "Gnome", "Half-Gnome", "High Elf", "Elf", "Moon Elf", "Sun Elf"],
+    },
+    runewardPower_ultimate: {
+        name: 'Circle of Runes',
+        description: 'The bearer completes a great circle of standing runes, and the ground itself agrees to hold the line.',
+        tier: 'ultimate',
+        effect: 'Creates a protective circle lasting 30 seconds. Allies inside take 50% less damage; undead and fiends cannot enter.',
+        cooldown: 300,
+        roleNames: ["Runelord", "Runesmith", "Runecarver", "Runeblade", "Arcane Warden", "Mystic Knight", "Spellsword", "Arcanist", "Scholar", "Artificer"],
+        raceNames: ["Dwarf", "Duergar", "Gnome", "Half-Gnome", "High Elf", "Elf", "Moon Elf", "Sun Elf"],
+    },
+
+    // ==========================================
+    // GLAMOUR POWER
+    // ==========================================
+    glamourPower_passive: {
+        name: 'Captivating Presence',
+        description: 'Rooms quietly rearrange themselves around the bearer. Manners improve; attention follows.',
+        tier: 'passive',
+        effect: 'Charisma-based checks improved. Hostile creatures hesitate a moment before deciding to attack.',
+        cooldown: 0,
+        roleNames: ["Bard", "Minstrel", "Troubadour", "Jester", "Illusionist", "Charlatan", "Courtier", "Duelist", "Dreamweaver"],
+        raceNames: ["Fairy", "Fae", "Pixie", "Satyr", "Faun", "Changeling", "Half-Fae", "Halfling", "Half-Elf"],
+    },
+    glamourPower_active: {
+        name: 'Silver Tongue Charm',
+        description: 'Words come out polished like new coin, and doors open before they have finished opening.',
+        tier: 'active',
+        effect: 'A target becomes charmed and friendly for 60 seconds and will answer one honest question truthfully.',
+        cooldown: 40,
+        roleNames: ["Bard", "Minstrel", "Troubadour", "Jester", "Illusionist", "Charlatan", "Courtier", "Duelist", "Dreamweaver"],
+        raceNames: ["Fairy", "Fae", "Pixie", "Satyr", "Faun", "Changeling", "Half-Fae", "Halfling", "Half-Elf"],
+    },
+    glamourPower_ultimate: {
+        name: 'Masquerade of the Court',
+        description: 'For one glorious minute the bearer is whoever the room most wishes to see, and the room is delighted.',
+        tier: 'ultimate',
+        effect: 'Assume any humanoid guise for 60 seconds. Allies in range share the glamour and appear as honored guests.',
+        cooldown: 240,
+        roleNames: ["Bard", "Minstrel", "Troubadour", "Jester", "Illusionist", "Charlatan", "Courtier", "Duelist", "Dreamweaver"],
+        raceNames: ["Fairy", "Fae", "Pixie", "Satyr", "Faun", "Changeling", "Half-Fae", "Halfling", "Half-Elf"],
+    },
+
+    // ==========================================
+    // FORGEHEART POWER
+    // ==========================================
+    forgeheartPower_passive: {
+        name: 'Anvil Toughness',
+        description: 'Flesh like well-worked iron: dense, patient, and very difficult to bend out of shape.',
+        tier: 'passive',
+        effect: 'Physical damage resistance improved. Immune to being knocked down by normal force.',
+        cooldown: 0,
+        roleNames: ["Forge Master", "Blacksmith", "Ironclad", "Stonebreaker", "Rockwarden", "Miner", "Mason", "Iron Lord", "Dreadnought"],
+        raceNames: ["Dwarf", "Duergar", "Half-Giant", "Giant", "Half-Orc", "Orc"],
+    },
+    forgeheartPower_active: {
+        name: 'Forgefire Hammerblow',
+        description: 'A single hammerfall strike glowing forge-hot, ringing like a bell through helm and shield alike.',
+        tier: 'active',
+        effect: 'Next melee attack deals heavy damage and ignites the target. Shakes loose rubble, holds, and confidence.',
+        cooldown: 35,
+        roleNames: ["Forge Master", "Blacksmith", "Ironclad", "Stonebreaker", "Rockwarden", "Miner", "Mason", "Iron Lord", "Dreadnought"],
+        raceNames: ["Dwarf", "Duergar", "Half-Giant", "Giant", "Half-Orc", "Orc"],
+    },
+    forgeheartPower_ultimate: {
+        name: 'Heart of the Mountain Forge',
+        description: 'The bearer becomes a walking forge: ember-veined, immovable, and warming everyone on their side of the line.',
+        tier: 'ultimate',
+        effect: 'For 25 seconds: immune to knockdown, attacks deal fire damage, and allies nearby regenerate slowly.',
+        cooldown: 300,
+        roleNames: ["Forge Master", "Blacksmith", "Ironclad", "Stonebreaker", "Rockwarden", "Miner", "Mason", "Iron Lord", "Dreadnought"],
+        raceNames: ["Dwarf", "Duergar", "Half-Giant", "Giant", "Half-Orc", "Orc"],
+    },
+
+    // ==========================================
+    // TIDECALLER POWER
+    // ==========================================
+    tidecallerPower_passive: {
+        name: 'Sea Legs',
+        description: 'The bearer trusts water the way landsmen trust floors, and reads weather in the smell of the wind.',
+        tier: 'passive',
+        effect: 'Swimming speed improved. Weather changes are sensed minutes before they arrive.',
+        cooldown: 0,
+        roleNames: ["Sailor", "Privateer", "Navigator", "Fisherman", "Sky-Captain", "Stormcaller", "Storm Herald", "Windrider"],
+        raceNames: ["Sea Elf", "Elf", "Naga", "Lamia", "Sylph", "Human"],
+    },
+    tidecallerPower_active: {
+        name: 'Call the Tide',
+        description: 'A wave rises to meet the bearer\'s word, gentle to friends and thoroughly discouraging to everyone else.',
+        tier: 'active',
+        effect: 'Summons a wave that pushes enemies back 15 feet and deals water damage. Clears fire and smoke.',
+        cooldown: 30,
+        roleNames: ["Sailor", "Privateer", "Navigator", "Fisherman", "Sky-Captain", "Stormcaller", "Storm Herald", "Windrider"],
+        raceNames: ["Sea Elf", "Elf", "Naga", "Lamia", "Sylph", "Human"],
+    },
+    tidecallerPower_ultimate: {
+        name: 'Stormbound',
+        description: 'The clouds gather the way an audience gathers: promptly, and with great expectations.',
+        tier: 'ultimate',
+        effect: 'Calls a storm over a 60-foot area for 20 seconds. Lightning strikes random enemies; rain douses flames and fear alike.',
+        cooldown: 270,
+        roleNames: ["Sailor", "Privateer", "Navigator", "Fisherman", "Sky-Captain", "Stormcaller", "Storm Herald", "Windrider"],
+        raceNames: ["Sea Elf", "Elf", "Naga", "Lamia", "Sylph", "Human"],
+    },
 };
 
 /** Configuration for unique racial or role-specific innate abilities. */

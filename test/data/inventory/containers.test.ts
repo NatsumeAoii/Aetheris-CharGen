@@ -11,6 +11,12 @@ describe('CONTAINERS', () => {
       scroll_case: 8,
       quiver: 5,
       saddlebag: 12,
+      waterskin: 3,
+      strongbox: 4,
+      bandolier: 6,
+      medicine_satchel: 5,
+      bedroll: 8,
+      tool_roll: 7,
     })
   })
 })

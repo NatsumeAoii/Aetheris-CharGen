@@ -30,10 +30,23 @@ import type { Character } from '../types';
 //                  Drives the pity system — every 10/100/1000 rolls
 //                  guarantees higher-level brackets.
 // ------------------------------------------------------------
-interface GenerationOptions {
+/**
+ * Generation mode:
+ * - 'fresh':  Forge-driven rolls may apply generation preferences and the
+ *             pity system (generationCount).
+ * - 'replay': URL/shared-seed generation. Uses seed and original name only;
+ *             preferences and pity state are ignored so shared links always
+ *             reproduce the exact same character and legend graph.
+ */
+export type GenerationMode = 'fresh' | 'replay';
+
+export interface GenerationOptions {
     name?: string;
     seed?: string;
     generationCount?: number;
+    preferredRace?: string | null;
+    preferredRole?: string | null;
+    mode?: GenerationMode;
 }
 
 // ------------------------------------------------------------
@@ -102,11 +115,17 @@ export const generateCharacter = (options: GenerationOptions = {}): Character =>
     const safeSeed = options.seed ? normalizeCharacterSeed(options.seed) : undefined;
     setSeed(safeSeed ?? null);
 
-    const count = options.generationCount ?? 0;
+    const mode: GenerationMode = options.mode
+        ?? (options.preferredRace == null && options.preferredRole == null ? 'replay' : 'fresh');
+    // Replay mode: shared/URL seed generation ignores pity count and
+    // generation preferences so the same link always rebuilds the same legend.
+    const count = mode === 'replay' ? 0 : (options.generationCount ?? 0);
     const effectiveCount = safeSeed && _v(safeSeed) ? 1000 : count;
+    const preferredRace = mode === 'replay' ? null : (options.preferredRace ?? null);
+    const preferredRole = mode === 'replay' ? null : (options.preferredRole ?? null);
 
     try {
-        return CharacterGenerator.generate(options.name, effectiveCount);
+        return CharacterGenerator.generate(options.name, effectiveCount, preferredRace, preferredRole);
     } finally {
         if (safeSeed) {
             setSeed(null);

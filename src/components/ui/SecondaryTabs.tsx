@@ -85,7 +85,7 @@ export function SecondaryTabs<T extends string>({
             onKeyDown={(event) => handleKeyDown(event, index)}
             title={item.title ?? item.label}
             className={`
-              px-2 py-1 text-[10px] font-serif font-bold uppercase tracking-widest border rounded transition-all
+              inline-flex min-h-10 items-center px-2.5 py-2 text-[10px] font-serif font-bold uppercase tracking-widest border rounded transition-all
               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400
               ${isActive
                 ? 'bg-gold-900/20 border-gold-500 text-gold-400 shadow-accent'

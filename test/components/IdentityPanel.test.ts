@@ -2,7 +2,7 @@ import React from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { IdentityPanel } from '../../src/components/IdentityPanel'
+import { IdentityPanel } from '../../src/components/panels/IdentityPanel'
 import { BONDS, PSYCHOLOGICAL_TRAITS, QUIRKS, SECRETS } from '../../src/data/identity'
 import { makeTestCharacter } from '../makeTestCharacter'
 

@@ -13,7 +13,7 @@ import {
   type PetVariantDef,
 } from '../data/bestiary'
 import type { CharacterCore, GeneratedPoolEntry, GeneratedVariant } from '../types'
-import { entry, listIncludes, resolveLevelBracket, slugify } from './ExpansionUtils'
+import { entry, listIncludes, resolveLevelBracket, slugify } from './expansion/ExpansionUtils'
 
 export type BestiaryProfile = Pick<CharacterCore, 'level' | 'race' | 'role'>
 

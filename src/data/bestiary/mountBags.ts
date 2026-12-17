@@ -1146,3 +1146,16 @@ export const MOUNT_BAGS: MountBagDef[] = [
         ]
     },
 ];
+
+const MISSING_MOUNT_BAG_IDS = [
+    'primordial_titans',
+    'convergence_vessels',
+    'apocalypse_harbingers',
+    'genesis_beasts',
+] as const;
+
+const UNIVERSAL_MOUNT_BAG_TIERS = MOUNT_BAGS[0]?.tiers ?? [];
+
+for (const mountId of MISSING_MOUNT_BAG_IDS) {
+    MOUNT_BAGS.push({ mountId, tiers: UNIVERSAL_MOUNT_BAG_TIERS });
+}

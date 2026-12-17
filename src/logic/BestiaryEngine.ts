@@ -1,11 +1,25 @@
 import { BESTIARY_CONFIG } from '../config'
-import { MOUNT_BAGS, MOUNTS, PETS, SUMMONS } from '../data/bestiary'
+import { COMPANION_NAMES, DREAD_BEASTS, MOUNT_BAGS, MOUNTS, PETS, SUMMONS } from '../data/bestiary'
 import type { CharacterCore, GeneratedBestiary, GeneratedPoolEntry } from '../types'
-import { entry, listIncludes, pickVariant, resolveCount, resolveTier, roleMatches, slugify } from './ExpansionUtils'
+import { entry, listIncludes, pickVariant, resolveCount, resolveTier, roleMatches, slugify } from './expansion/ExpansionUtils'
 import { getRandomElement } from '../lib/randomUtils'
 import { PoolEngine } from './PoolEngine'
 
 type Availability = 'ALL_ROLES' | 'ALL_RACES' | 'SPECIFIC_ROLE' | 'SPECIFIC_RACE'
+
+type CompanionKind = 'mount' | 'pet' | 'summon'
+
+const COMPANION_NAME_POOLS: Record<CompanionKind, readonly (readonly string[])[]> = {
+  mount: [COMPANION_NAMES.mount.sturdy, COMPANION_NAMES.mount.swift, COMPANION_NAMES.mount.regal],
+  pet: [COMPANION_NAMES.pet.gentle, COMPANION_NAMES.pet.bold, COMPANION_NAMES.pet.regal],
+  summon: [COMPANION_NAMES.summon.gentle, COMPANION_NAMES.summon.bold, COMPANION_NAMES.summon.regal],
+}
+
+/** Personal name for a generated companion, by tier band (low / mid / high). */
+function companionName(kind: CompanionKind, tier: number): string {
+  const band = tier <= 2 ? 0 : tier <= 4 ? 1 : 2
+  return getRandomElement(COMPANION_NAME_POOLS[kind][band]) ?? ''
+}
 
 function isAvailable(
   availability: Availability,
@@ -41,6 +55,7 @@ function normalizeMount(mount: (typeof MOUNTS)[number]): GeneratedPoolEntry {
       mountId: mount.id,
       group: mount.name,
       availability: mount.availability,
+      givenName: companionName('mount', mount.tier),
       hp: stats.hp,
       speed: stats.speed,
       defenseRating: stats.defenseRating,
@@ -70,6 +85,7 @@ function normalizePet(pet: (typeof PETS)[number]): GeneratedPoolEntry {
       petId: pet.id,
       group: pet.name,
       availability: pet.availability,
+      givenName: companionName('pet', pet.tier),
       loyalty: pet.loyalty,
       diet: pet.diet,
       bonusStat: bonus.stat,
@@ -92,8 +108,39 @@ function normalizeSummon(summon: (typeof SUMMONS)[number]): GeneratedPoolEntry {
     metadata: {
       group: summon.name,
       availability: summon.availability,
+      givenName: companionName('summon', summon.tier),
       duration: summon.duration,
       manaCost: summon.manaCost,
+    },
+  })
+}
+
+function normalizeDreadBeast(beast: (typeof DREAD_BEASTS)[number]): GeneratedPoolEntry {
+  const rawVariant = getRandomElement(beast.variants)
+  const variant = rawVariant ? {
+    name: rawVariant.name,
+    description: rawVariant.desc ?? '',
+    price: rawVariant.bounty,
+  } : undefined
+  const name = variant?.name ?? beast.name
+
+  return entry({
+    id: `${beast.id}_${slugify(name)}`,
+    name,
+    category: beast.beastClass,
+    tier: beast.tier,
+    rarity: beast.rarity,
+    description: variant?.description,
+    variant,
+    metadata: {
+      dreadBeastId: beast.id,
+      group: beast.name,
+      availability: beast.availability,
+      habitat: beast.habitat,
+      threatStat: beast.threat.stat,
+      threatValue: beast.threat.value,
+      threatType: beast.threat.type,
+      bounty: rawVariant?.bounty,
     },
   })
 }
@@ -179,6 +226,21 @@ export const BestiaryEngine = {
     const summons = summonDefs.map(normalizeSummon)
     const summon = summons[0] ?? null
 
+    const maxDreadTier = resolveTier(BESTIARY_CONFIG.DREAD_BEASTS.MAX_TIER_BY_LEVEL, character.level)
+    const dreadCandidates = DREAD_BEASTS.filter(
+      (beast) =>
+        beast.tier <= maxDreadTier &&
+        isAvailable(beast.availability, beast.validRaces, beast.validRoles, character),
+    )
+    const dreadCount = resolveCount(BESTIARY_CONFIG.DREAD_BEASTS.COUNT_BY_LEVEL, character.level)
+    const dreadDefs = PoolEngine.pickManyWeighted(
+      dreadCandidates,
+      dreadCount,
+      (candidate) => maxDreadTier + 1 - candidate.tier,
+    )
+    const dreadBeasts = dreadDefs.map(normalizeDreadBeast)
+    const dreadBeast = dreadBeasts[0] ?? null
+
     const mountBags = mountDefs.flatMap((mountDef) => {
       const mountBagDef = MOUNT_BAGS.find((bag) => bag.mountId === mountDef.id)
       const mountBagCount = mountBagDef
@@ -198,10 +260,12 @@ export const BestiaryEngine = {
       mountBags,
       pets,
       summons,
+      dreadBeasts,
       mount,
       mountBag,
       pet,
       summon,
+      dreadBeast,
       favoriteMount,
       favoritePet,
     }

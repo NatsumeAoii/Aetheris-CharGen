@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { safeGenerateSection } from '../../src/logic/ExpansionErrorHandler'
+import { safeGenerateSection } from '../../src/logic/expansion/ExpansionErrorHandler'
 
 describe('ExpansionErrorHandler', () => {
   it('returns a typed fallback when a section generator fails', () => {

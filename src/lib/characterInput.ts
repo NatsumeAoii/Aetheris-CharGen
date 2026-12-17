@@ -4,6 +4,11 @@ export const FALLBACK_SEED_LENGTH = 128
 
 const HTML_TAG_RE = /<[^>]*>/g
 const WHITESPACE_RE = /\s+/g
+const MAX_RAW_INPUT_LENGTH = 4096
+
+function capRawInput(value: string): string {
+  return value.length > MAX_RAW_INPUT_LENGTH ? value.slice(0, MAX_RAW_INPUT_LENGTH) : value
+}
 
 function replaceControlChars(value: string, replacement: string): string {
   let normalized = ''
@@ -19,7 +24,7 @@ function replaceControlChars(value: string, replacement: string): string {
 export function normalizeCharacterName(value: unknown): string {
   if (typeof value !== 'string') return ''
 
-  return replaceControlChars(value.replace(HTML_TAG_RE, ' '), ' ')
+  return replaceControlChars(capRawInput(value).replace(HTML_TAG_RE, ' '), ' ')
     .replace(WHITESPACE_RE, ' ')
     .trim()
     .slice(0, MAX_CHARACTER_NAME_LENGTH)
@@ -28,7 +33,7 @@ export function normalizeCharacterName(value: unknown): string {
 export function normalizeCharacterSeed(value: unknown): string {
   if (typeof value !== 'string') return ''
 
-  return replaceControlChars(value, '')
+  return replaceControlChars(capRawInput(value), '')
     .trim()
     .slice(0, MAX_CHARACTER_SEED_LENGTH)
 }

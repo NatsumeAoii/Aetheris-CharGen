@@ -1,7 +1,7 @@
 import React from 'react'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { OverviewPanel } from '../../src/components/OverviewPanel'
+import { OverviewPanel } from '../../src/components/panels/OverviewPanel'
 import { makeTestCharacter } from '../makeTestCharacter'
 
 describe('OverviewPanel', () => {

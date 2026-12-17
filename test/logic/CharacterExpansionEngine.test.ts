@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { ICON_REGISTRY } from '../../src/data/inventory/icons'
 import { generateCharacter } from '../../src/lib'
 import type { GeneratedPoolEntry } from '../../src/types'
-import { generateCharacterExpansions } from '../../src/logic/CharacterExpansionEngine'
+import { generateCharacterExpansions } from '../../src/logic/expansion/CharacterExpansionEngine'
 import { BestiaryEngine } from '../../src/logic/BestiaryEngine'
 import { makeTestCharacter } from '../makeTestCharacter'
 
@@ -140,6 +140,7 @@ describe('CharacterExpansionEngine', () => {
       quirks: [],
       secrets: [],
       psychologicalTraits: [],
+      flavour: [],
     })
     expect(expansions.world.languages.length).toBeGreaterThan(0)
     expect(expansions.inventoryContext.curios.length).toBeGreaterThan(0)

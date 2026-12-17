@@ -14,8 +14,8 @@ export const STAT_TRAITS: Record<string, string[]> = {
     ],
     agility: [
         'Fleet-Footed', 'Nimble', 'Ghost-Step', 'Wind-Touched', 'Acrobatic', 'Quicksilver',
-        'Graceful', 'Elusive', 'Litithe', 'Cat-Like', 'Swift-Striker', 'Untouchable',
-        'Fluid', 'Lightning-Fast', 'Shadow-Dancer', 'Sure-Zfooted', 'Spring-Heeled',
+        'Graceful', 'Elusive', 'Lithe', 'Cat-Like', 'Swift-Striker', 'Untouchable',
+        'Fluid', 'Lightning-Fast', 'Shadow-Dancer', 'Sure-Footed', 'Spring-Heeled',
         'Blur', 'Feather-Step', 'Reflexive', 'Dancer'
     ],
     dexterity: [
@@ -71,7 +71,7 @@ export const STAT_TRAITS: Record<string, string[]> = {
 export const RACE_TRAITS: Record<string, string[]> = {
     'Human': [
         'Adaptable', 'Ambitious', 'Resourceful', 'Versatile', 'Determined', 'Tenacious',
-        'Diplomatic', 'Innovator', 'Perseverant', 'Jack-of-All-Trades', 'Resilient',
+        'Diplomatic', 'Innovator', 'Persevering', 'Jack-of-All-Trades', 'Resilient',
         'Socialite', 'Trader', 'Politician', 'Builder', 'Expeditionary', 'Hopeful',
         'Mundane-Hero', 'Community-Bound', 'Legacy-Driven', 'History-Maker',
         'Flexible', 'Diplomat', 'Wanderlust', 'Kingdom-Builder'
@@ -162,7 +162,7 @@ export const RACE_TRAITS: Record<string, string[]> = {
     ],
     'Troll': [
         'Regenerative', 'Fearsome', 'Thick-Blooded', 'Bridge-Keeper', 'Carnivorous',
-        'Voodoo-User', 'Primitives', 'Hulking', 'Unkillable', 'Beserker',
+        'Voodoo-User', 'Primal', 'Hulking', 'Unkillable', 'Berserker',
         'Forest-Stalker', 'Club-Wielder', 'Witch-Doctor', 'Scarred', 'Wild-Regeneration',
         'Instinctual', 'Territorial', 'Giant-Kin', 'Rock-Thrower', 'Savage',
         'Bad-Hygiene', 'Hungry', 'Relentless-Healer', 'Monstrous', 'Tusks'
@@ -260,7 +260,7 @@ export const RACE_TRAITS: Record<string, string[]> = {
     ],
     'Nephilim': [
         'Half-Divine', 'Imposing', 'Celestial Fury', 'Giant-Kin', 'Ancient-Power',
-        'Forbidden-Birth', 'Demigod', 'War-Machine', 'Feared-Holly', 'Titan-Strength',
+        'Forbidden-Birth', 'Demigod', 'War-Machine', 'Feared-Holy', 'Titan-Strength',
         'Judgment-Bringer', 'Lost-Lineage', 'Overpowered', 'Legendary', 'Mythic',
         'Sky-Breaker', 'Holy-Terror', 'Unearthly', 'Destined-Ruler', 'Divine-Wrath',
         'Ascendant', 'World-Walker', 'Eternal-Watcher', 'Sacred-Monster', 'Fallen-Angel-Kin'
@@ -309,7 +309,7 @@ export const RACE_TRAITS: Record<string, string[]> = {
     ],
     'Cambion': [
         'Half-Fiend', 'Conflicted', 'Dark Prodigy', 'Heir-to-Hell', 'Shadow-Touched',
-        'Ambitions', 'Charming-Evil', 'Cursed-Bloodline', 'Magic-Gifted', 'Social-Outcast',
+        'Ambitious', 'Charming-Evil', 'Cursed-Bloodline', 'Magic-Gifted', 'Social-Outcast',
         'Hidden-Horns', 'Plotter', 'Dark-Prince/ss', 'Soul-Eater', 'Infernal-Power',
         'Rejected', 'Power-Seeker', 'Twisted-Destiny', 'Rogue-Mage', 'Dual-Nature',
         'Sin-Eater', 'Hell-Bent', 'Diabolic', 'Cunning', 'Survivor'
