@@ -160,6 +160,48 @@ export const STATS_CONFIG = {
         taming: { dependencies: { charisma: 2.0, wisdom: 1.0 }, growthFactor: 0.1 },
     } as Record<string, { base?: number; dependencies: Record<string, number>; growthFactor?: number; variance?: number; }>,
 
+    // DEFENSE_MITIGATION — Controls how defense and magicResist reduce
+    // incoming damage in the DPS calculation.
+    //
+    // Formula: mitigation = defense / (defense + K)
+    //   where K scales with level to prevent defense from becoming
+    //   a near-100% damage wall at high levels.
+    //
+    // K_BASE: the base constant at level 1. Higher = defense matters less.
+    // K_PER_LEVEL: how much K grows per level. This keeps mitigation
+    //   proportional as both offense and defense scale together.
+    //
+    // Example at level 100 (defense ≈ 529, K ≈ 529 + 100*5 = 1029):
+    //   mitigation = 529 / (529 + 1029) = 34% damage reduction
+    //
+    // Example at level 1000 (defense ≈ 4884, K ≈ 529 + 1000*5 = 5529):
+    //   mitigation = 4884 / (4884 + 5529) = 47% damage reduction
+    //
+    // This keeps TTK in the 15–40 second range across all levels
+    // rather than collapsing to 5–7 seconds at high levels.
+    //
+    // EVASION_MISS_CHANCE_CAP: maximum fraction of hits that can be
+    //   evaded. Evasion is converted to a miss chance using the same
+    //   formula as defense mitigation, capped at this value.
+    //
+    // SUSTAIN_REDUCTION_CAP: maximum fraction of effective incoming DPS
+    //   that hpRegen + lifesteal combined can cancel. Capped at 0.65 so
+    //   even a max-sustain character still takes 35% of effective DPS.
+    //   Without this cap, high-level characters with strong endurance/wisdom
+    //   regenerate faster than they take damage (infinite TTK).
+    //
+    // LIFESTEAL_DPS_FRACTION: lifesteal heals based on outgoing DPS.
+    //   This fraction converts the lifesteal% stat into a per-second
+    //   heal value: healPerSec = effDps × (lifesteal / 100) × this fraction.
+    //   Set to 0.5 so lifesteal at 25% (soft cap) heals 12.5% of effDps/s.
+    DEFENSE_MITIGATION: {
+        K_BASE: 529,
+        K_PER_LEVEL: 5,
+        EVASION_MISS_CHANCE_CAP: 0.4,
+        SUSTAIN_REDUCTION_CAP: 0.65,
+        LIFESTEAL_DPS_FRACTION: 0.5,
+    },
+
     // STAT_CATEGORIES — Groups stats into display tabs.
     // Used by the UI to render base/resource/combat/defensive/utility
     // panels on the character sheet.

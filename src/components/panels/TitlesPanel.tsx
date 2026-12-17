@@ -84,7 +84,7 @@ export const TitlesPanel: React.FC<TitlesPanelProps> = ({ titles }) => {
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in" onClick={() => setSelectedTitle(null)}>
                     <div
                         ref={focusTrapRef}
-                        className="bg-obsidian-900 border border-gold-600/40 rounded-xl p-8 max-w-md w-full relative shadow-glow"
+                        className="cathedral-panel rounded-xl p-8 max-w-md w-full relative"
                         onClick={e => e.stopPropagation()}
                     >
                         <h2 className="text-3xl font-serif font-bold text-gold-100 mb-2">{selectedTitle.name}</h2>
@@ -96,7 +96,7 @@ export const TitlesPanel: React.FC<TitlesPanelProps> = ({ titles }) => {
                             "{selectedTitle.description || `This title is bestowed upon those who have demonstrated the qualities of a true ${selectedTitle.rank} rank entity.`}"
                         </p>
 
-                        <div className="bg-obsidian-800/50 p-4 border border-gold-900/20 rounded">
+                        <div className="rounded-md border border-gold-900/20 bg-obsidian-900/30 p-4">
                             <div className="text-xs font-bold uppercase text-gold-600">Rarity Classification</div>
                             <div className="text-2xl font-bold text-gold-600">{selectedTitle.rank}</div>
                         </div>

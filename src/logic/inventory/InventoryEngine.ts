@@ -1,8 +1,7 @@
 import {
-    WEAPONS, ARMORS, ACCESSORIES, CONSUMABLES,
+    WEAPONS,
     MATERIAL_GROUPS, CONDITIONS, ARTIFACT_GRAMMAR,
     CURRENCY, getWealthTier,
-    CONTAINERS,
     THROWABLES, TORCHES, QUICK_POTIONS, QUICK_FOODS,
     type MaterialDef
 } from '../../data/inventory';
@@ -19,6 +18,17 @@ import {
     type InventoryItemDefinitionMetadata
 } from './inventoryItemMetadata';
 import { getInventoryCapacity } from './inventorySatchelState';
+import {
+    getArmorsBySlotAndType,
+    getShoulderArmors,
+    getAccessoriesBySlot,
+    getContainersBySlot,
+    getWeaponsForRole,
+    getFilteredConsumables,
+    ONE_HANDED_WEAPONS,
+    DUAL_WIELD_OFFHANDS,
+    DAGGER_WEAPON,
+} from './inventoryLookups';
 
 type ArtifactNameGrammar = Partial<{
     PREFIXES: readonly string[];
@@ -328,12 +338,13 @@ export const InventoryEngine = {
         }
 
         // --- Core Armor: BODY (always), HEAD, HANDS, LEGS, FEET ---
-        const bodyArmor = ARMORS.find(a => a.slot === 'BODY' && a.type === preferredArmor);
+        const bodyArmors = getArmorsBySlotAndType('BODY', preferredArmor);
+        const bodyArmor = bodyArmors.length > 0 ? bodyArmors[0] : undefined;
         if (bodyArmor) inv.equipment['BODY'] = this.generateItem(bodyArmor, level, 'ARMOR', 'BODY');
 
         const coreSlots: ('HEAD' | 'HANDS' | 'LEGS' | 'FEET')[] = ['HEAD', 'HANDS', 'LEGS', 'FEET'];
         for (const slot of coreSlots) {
-            const candidates = ARMORS.filter(a => a.slot === slot && a.type === preferredArmor);
+            const candidates = getArmorsBySlotAndType(slot, preferredArmor);
             if (candidates.length > 0 && shouldSpawn(CHANCE.ARMOR_OPTIONAL, guarantee.coreArmor)) {
                 const armor = getRandomElement(candidates);
                 if (armor) inv.equipment[slot] = this.generateItem(armor, level, 'ARMOR', slot);
@@ -344,7 +355,7 @@ export const InventoryEngine = {
 
         // HANDS_2 (gauntlets pair)
         if (inv.equipment['HANDS'] && shouldSpawn(CHANCE.HANDS_2, guarantee.accessories)) {
-            const handArmor = ARMORS.filter(a => a.slot === 'HANDS' && a.type === preferredArmor);
+            const handArmor = getArmorsBySlotAndType('HANDS', preferredArmor);
             if (handArmor.length > 0) {
                 const armor = getRandomElement(handArmor);
                 if (armor) inv.equipment['HANDS_2'] = this.generateItem(armor, level, 'ARMOR', 'HANDS_2');
@@ -354,7 +365,7 @@ export const InventoryEngine = {
         // BACK (backpack / container) — random among BACK containers;
         // the large backpack only joins the pool past its level gate.
         if (shouldSpawn(CHANCE.BACK_SLOT, guarantee.accessories)) {
-            const backpacks = CONTAINERS.filter(c => c.slot === 'BACK');
+            const backpacks = getContainersBySlot('BACK');
             if (backpacks.length > 0) {
                 const candidates = level > INVENTORY.LARGE_BACKPACK_LEVEL
                     ? backpacks
@@ -366,7 +377,7 @@ export const InventoryEngine = {
 
         // SHOULDER (cloak / cape)
         if (shouldSpawn(CHANCE.SHOULDER, guarantee.accessories)) {
-            const cloaks = ARMORS.filter(a => a.slot === 'SHOULDER');
+            const cloaks = getShoulderArmors();
             if (cloaks.length > 0) {
                 const cloak = getRandomElement(cloaks);
                 if (cloak) inv.equipment['SHOULDER'] = this.generateItem(cloak, level, 'ARMOR', 'SHOULDER');
@@ -374,7 +385,7 @@ export const InventoryEngine = {
         }
 
         // --- Weapons: MAIN_HAND + conditional OFF_HAND ---
-        const validWeapons = WEAPONS.filter(w => w.validRoles.some(vr => role.toLowerCase().includes(vr.toLowerCase())) || w.validRoles.includes('Mercenary'));
+        const validWeapons = getWeaponsForRole(role);
         const mainObj = validWeapons.length > 0 ? getRandomElement(validWeapons) : WEAPONS[0];
 
         if (mainObj) {
@@ -402,16 +413,15 @@ export const InventoryEngine = {
                     }
                 } else if (isCaster) {
                     if (guarantee.quickslots || getRandom() < CHANCE.CASTER_OFFHAND) {
-                        const dagger = WEAPONS.find(w => w.id === 'dagger');
-                        if (dagger) {
-                            const daggerItem = this.generateItem(dagger, level, 'WEAPON', 'OFF_HAND');
-                            daggerItem.tags = [dagger.handedness];
+                        if (DAGGER_WEAPON) {
+                            const daggerItem = this.generateItem(DAGGER_WEAPON, level, 'WEAPON', 'OFF_HAND');
+                            daggerItem.tags = [DAGGER_WEAPON.handedness];
                             inv.equipment['OFF_HAND'] = daggerItem;
                         }
                     }
                 } else if (!isDefensiveRole || guarantee.quickslots) {
                     if (guarantee.quickslots || getRandom() < CHANCE.GENERIC_OFFHAND) {
-                        const offhandOptions = WEAPONS.filter(w => w.handedness === '1H' && w.id !== mainObj.id);
+                        const offhandOptions = ONE_HANDED_WEAPONS.filter(w => w.id !== mainObj.id);
                         if (offhandOptions.length > 0) {
                             const offhand = getRandomElement(offhandOptions);
                             if (offhand) {
@@ -426,7 +436,7 @@ export const InventoryEngine = {
         }
 
         // --- Jewelry & Belt ---
-        const rings = ACCESSORIES.filter(a => a.slot === 'RING');
+        const rings = getAccessoriesBySlot('RING');
         if (shouldSpawn(CHANCE.RING, guarantee.accessories) && rings.length > 0) {
             const ring = getRandomElement(rings);
             if (ring) inv.equipment['RING'] = this.generateItem(ring, level, 'ACCESSORY', 'RING');
@@ -435,24 +445,24 @@ export const InventoryEngine = {
             const ring = getRandomElement(rings);
             if (ring) inv.equipment['RING_2'] = this.generateItem(ring, level, 'ACCESSORY', 'RING_2');
         }
-        const neckAccessories = ACCESSORIES.filter(a => a.slot === 'NECK');
+        const neckAccessories = getAccessoriesBySlot('NECK');
         if (shouldSpawn(CHANCE.NECK, guarantee.accessories) && neckAccessories.length > 0) {
             const neck = getRandomElement(neckAccessories);
             if (neck) inv.equipment['NECK'] = this.generateItem(neck, level, 'ACCESSORY', 'NECK');
         }
-        const earAccessories = ACCESSORIES.filter(a => a.slot === 'EAR');
+        const earAccessories = getAccessoriesBySlot('EAR');
         if (shouldSpawn(CHANCE.EAR, guarantee.accessories) && earAccessories.length > 0) {
             const ear = getRandomElement(earAccessories);
             if (ear) inv.equipment['EAR'] = this.generateItem(ear, level, 'ACCESSORY', 'EAR');
         }
-        const waistAccessories = ACCESSORIES.filter(a => a.slot === 'WAIST');
+        const waistAccessories = getAccessoriesBySlot('WAIST');
         if (shouldSpawn(CHANCE.WAIST, guarantee.accessories) && waistAccessories.length > 0) {
             const waist = getRandomElement(waistAccessories);
             if (waist) inv.equipment['WAIST'] = this.generateItem(waist, level, 'ACCESSORY', 'WAIST');
         }
 
         if (shouldSpawn(CHANCE.BELT, guarantee.accessories)) {
-            const pouches = CONTAINERS.filter(c => c.slot === 'BELT');
+            const pouches = getContainersBySlot('BELT');
             if (pouches.length > 0) {
                 const pouch = getRandomElement(pouches);
                 if (pouch) inv.equipment['BELT'] = this.generateContainer(pouch, level);
@@ -480,13 +490,9 @@ export const InventoryEngine = {
         const maxBackpackItems = getInventoryCapacity(inv.equipment);
         const backpackTierRange = this.getTierRange(level);
 
-        // Filter potions by tier based on level — Set provides O(1) prefix lookups
-        const availableTierSet = new Set(this.getPotionTiersForLevel(level));
-        const filteredConsumables = CONSUMABLES.filter(c => {
-            if (c.type !== 'POTION') return true;
-            const prefix = c.id.split('_')[0];
-            return availableTierSet.has(prefix) || availableTierSet.has(c.id);
-        });
+        // Filter potions by tier based on level — uses pre-indexed lookup
+        const availableTiers = this.getPotionTiersForLevel(level);
+        const filteredConsumables = getFilteredConsumables(availableTiers);
 
         for (let i = 0; i < numItems; i++) {
             const cons = getRandomElement(filteredConsumables);

@@ -11,6 +11,31 @@ import { RACE_REGIONS, REGION_GUILDS, FACTIONS } from '../data/world';
 const RACE_NAMES = Object.keys(RACES);
 const ROLE_NAMES = Object.keys(ROLES);
 
+// Pre-compute invalid roles per race from unlogicalCombinations (static data).
+// Eliminates per-call Set construction and array filtering.
+const INVALID_ROLES_BY_RACE = new Map<string, Set<string>>();
+for (const combo of unlogicalCombinations) {
+    for (const race of combo.races) {
+        const existing = INVALID_ROLES_BY_RACE.get(race);
+        if (existing) {
+            combo.roles.forEach(role => existing.add(role));
+        } else {
+            INVALID_ROLES_BY_RACE.set(race, new Set(combo.roles));
+        }
+    }
+}
+
+// Pre-compute valid roles per race for O(1) lookup during generation.
+const VALID_ROLES_BY_RACE = new Map<string, string[]>();
+for (const race of RACE_NAMES) {
+    const invalidRoles = INVALID_ROLES_BY_RACE.get(race);
+    if (invalidRoles && invalidRoles.size > 0) {
+        VALID_ROLES_BY_RACE.set(race, ROLE_NAMES.filter(role => !invalidRoles.has(role)));
+    } else {
+        VALID_ROLES_BY_RACE.set(race, ROLE_NAMES);
+    }
+}
+
 function reportLoreWarning(message: string): void {
     if (import.meta.env?.DEV && import.meta.env.MODE !== 'test') {
         console.warn(message);

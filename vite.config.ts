@@ -16,7 +16,12 @@ export default defineConfig({
       routeFileIgnorePattern: '(buildCharacterDestination|\\.test)',
       disableLogging: false,
     }),
-    react(),
+    react({
+      babel: {
+        plugins: [['babel-plugin-react-compiler', {}]],
+      },
+    }),
+    changelogPlugin(),
   ],
   define: {
     // Injected at build time so AppMenu.tsx can read the version without

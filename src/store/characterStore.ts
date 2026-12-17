@@ -22,6 +22,7 @@ import {
 } from '../logic/inventory/InventoryMoveEngine'
 import type { Character, GeneratedBestiary } from '../types'
 import type { TabId } from '../components/Layout/TopTabs'
+import { eventBus } from './eventBus'
 
 type StoreInventoryMoveResult =
     | InventoryMoveResult
@@ -244,9 +245,30 @@ export const useCharacterStore = create<CharacterState>()(devtools((set, get) =>
             }
         }
 
+        // Resolve item name before the move for event reporting
+        let sourceItemName: string | undefined
+        const { source } = request
+        if (source.type === 'equipment') {
+            sourceItemName = character.inventory.equipment[source.slot]?.name
+        } else {
+            sourceItemName = character.inventory.backpack.find((i) => i.id === source.itemId)?.name
+        }
+
         const result = moveInventoryItem(character, request)
         if (result.status === 'moved') {
-            set({ character: result.character })
+            set({ character: Object.freeze(result.character) })
+            eventBus.emit({
+                type: 'inventory:itemMoved',
+                itemName: sourceItemName ?? 'Unknown',
+                from: request.source.type === 'equipment' ? request.source.slot : 'backpack',
+                to: request.target.type === 'equipment' ? request.target.slot : 'backpack',
+            })
+        } else if (result.reason !== 'same-location') {
+            eventBus.emit({
+                type: 'inventory:moveFailed',
+                reason: result.reason,
+                itemName: sourceItemName,
+            })
         }
         return result
     },

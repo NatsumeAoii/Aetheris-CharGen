@@ -231,7 +231,7 @@ export const SkillsPanel: React.FC<SkillsPanelProps> = ({ skills, summon, summon
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in" onClick={() => setSelectedSkill(null)}>
                     <div
                         ref={focusTrapRef}
-                        className="bg-obsidian-900 border border-gold-600/40 rounded-xl p-8 max-w-lg w-full relative shadow-glow"
+                        className="cathedral-panel rounded-xl p-8 max-w-lg w-full relative"
                         onClick={e => e.stopPropagation()}
                     >
                         <h2 className="text-3xl font-serif font-bold text-gold-100 mb-2">{selectedSkill.name}</h2>
@@ -243,7 +243,7 @@ export const SkillsPanel: React.FC<SkillsPanelProps> = ({ skills, summon, summon
                             "{selectedSkill.description || "A technique of great power, etched into the very soul of the wielder."}"
                         </p>
 
-                        <div className="grid grid-cols-2 gap-4 border-t border-gold-900/30 pt-4">
+                        <div className="grid grid-cols-2 gap-4 border-t border-gold-900/20 pt-4">
                             <div>
                                 <div className="text-text-secondary text-xs uppercase tracking-widest">Cost</div>
                                 <div className="text-parchment-100 font-mono text-lg">{selectedSkill.cost || "Unknown"}</div>
