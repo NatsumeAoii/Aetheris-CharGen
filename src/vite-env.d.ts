@@ -8,3 +8,13 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+
+declare module 'virtual:changelog' {
+  export interface ChangelogEntry {
+    version: string
+    date: string
+    sections: Record<string, string[]>
+  }
+  export const versions: ChangelogEntry[]
+  export const currentVersion: string
+}

@@ -70,7 +70,7 @@ export const StatEngine = {
         return Math.max(0, Math.floor(total));
     },
 
-    calculateDps(combatStats: Stats, _level: number = 1): Dps {
+    calculateDps(combatStats: Stats, level: number = 1): Dps {
         const { attackPower = 0, magicPower = 0, attackSpeed = 0, critChance = 0, critDamageBonus = 0 } = combatStats;
         const { dps: dpsFormula } = GENERATION_CONSTANTS.STATS.DERIVATION_FORMULAS;
         const mitConfig = GENERATION_CONSTANTS.STATS.DEFENSE_MITIGATION;

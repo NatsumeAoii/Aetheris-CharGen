@@ -259,6 +259,18 @@ export const IdentityPanel: React.FC<IdentityPanelProps> = ({ character, embedde
     ),
     [pools.psychologicalTraits, search],
   )
+
+  const filtered = {
+    generatedBonds: filteredGeneratedBonds,
+    bonds: filteredBonds,
+    generatedQuirks: filteredGeneratedQuirks,
+    quirks: filteredQuirks,
+    generatedSecrets: filteredGeneratedSecrets,
+    secrets: filteredSecrets,
+    generatedPsychology: filteredGeneratedPsychology,
+    psychology: filteredPsychology,
+  }
+
   const searchCounts: Record<IdentitySubTab, { shown: number; total: number }> = {
     bonds: {
       shown: filtered.generatedBonds.length + filtered.bonds.length,

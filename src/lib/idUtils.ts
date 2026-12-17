@@ -35,18 +35,4 @@ export const makeId = (): string => {
     return `${Date.now().toString(36)}-${getRandom().toString(36).substring(2, 10)}`;
 };
 
-/**
- * Generates a deterministic UUID-like ID from the seeded PRNG.
- * Format: 8-4-4-4-12 hex characters (same shape as UUIDv4).
- */
-function seededId(): string {
-    const hex = (count: number): string => {
-        let result = '';
-        for (let i = 0; i < count; i++) {
-            result += Math.floor(getRandom() * 16).toString(16);
-        }
-        return result;
-    };
 
-    return `${hex(8)}-${hex(4)}-4${hex(3)}-${(8 + Math.floor(getRandom() * 4)).toString(16)}${hex(3)}-${hex(12)}`;
-}

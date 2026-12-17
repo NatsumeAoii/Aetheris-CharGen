@@ -26,7 +26,6 @@ import {
     getWeaponsForRole,
     getFilteredConsumables,
     ONE_HANDED_WEAPONS,
-    DUAL_WIELD_OFFHANDS,
     DAGGER_WEAPON,
 } from './inventoryLookups';
 

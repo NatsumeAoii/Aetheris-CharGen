@@ -5,8 +5,8 @@ import { PoolEngine } from '../PoolEngine'
 
 // Re-export bracket types from their canonical config-level location.
 // Logic engines and consumers that previously imported these from here continue to work.
-export type { CountBracket, CountRollBracket, ChanceBracket, TierBracket, LevelBracket } from '../config/bracketTypes'
-import type { CountBracket, CountRollBracket, ChanceBracket, TierBracket, LevelBracket } from '../config/bracketTypes'
+export type { CountBracket, CountRollBracket, ChanceBracket, TierBracket, LevelBracket } from '../../config/bracketTypes'
+import type { CountBracket, CountRollBracket, ChanceBracket, TierBracket, LevelBracket } from '../../config/bracketTypes'
 
 type VariantLike = {
   name: string
